@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+
+import '../../color/AppColors.darts.dart';
+import '../../data/mock_profile_data.dart';
+import '../../models/certificate_model.dart';
+import '../../models/user_profile_model.dart';
+import '../../widgets/navigation/app_bottom_navigation_bar.dart';
+import '../../widgets/profile/certificate_card.dart';
+import '../../widgets/profile/profile_header.dart';
+import '../../widgets/profile/profile_section_title.dart';
+import '../../widgets/profile/profile_stats_row.dart';
+import '../../widgets/profile/settings_card.dart';
+
+class ProfileScreen extends StatelessWidget {
+  ProfileScreen({super.key});
+
+  final UserProfileModel user = MockProfileData.user;
+  final List<CertificateModel> certificates = MockProfileData.certificates;
+
+  void _openPersonalInformation(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Ouverture des informations personnelles...'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  void _changePassword(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Ouverture de la modification du mot de passe...'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  void _openCertificatePdf(BuildContext context, CertificateModel certificate) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Ouverture du PDF : ${certificate.title}'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  void _onBottomNavigationTap(BuildContext context, int index) {
+    final labels = ['Menu', 'Formations', 'Paramètres'];
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Navigation vers : ${labels[index]}'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.surface,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ProfileHeader(user: user),
+              const SizedBox(height: 30),
+              ProfileStatsRow(user: user),
+              const SizedBox(height: 36),
+              const ProfileSectionTitle(title: 'MON PROFIL'),
+              const SizedBox(height: 12),
+              CertificateCard(
+                certificates: certificates,
+                onPdfTap: (certificate) => _openCertificatePdf(
+                  context,
+                  certificate,
+                ),
+              ),
+              const SizedBox(height: 34),
+              const ProfileSectionTitle(title: 'NOTIFICATIONS'),
+              const SizedBox(height: 12),
+              SettingsCard(
+                email: user.email,
+                onPersonalInformationTap: () {
+                  _openPersonalInformation(context);
+                },
+                onPasswordTap: () {
+                  _changePassword(context);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: AppBottomNavigationBar(
+        currentIndex: 2,
+        onItemSelected: (index) => _onBottomNavigationTap(context, index),
+      ),
+    );
+  }
+}
