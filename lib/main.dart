@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/UI/formateur/creer_formation_screen.dart';
+import 'package:open_minds/screens/profile/profile_screen.dart';
 
 void main() {
   runApp(const MonApp());
@@ -22,7 +23,7 @@ class MonApp extends StatelessWidget {
         ),
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: const CreerFormationScreen(),
+      home: ProfileScreen(),
     );
   }
 }

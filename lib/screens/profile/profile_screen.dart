@@ -10,6 +10,8 @@ import '../../widgets/profile/profile_header.dart';
 import '../../widgets/profile/profile_section_title.dart';
 import '../../widgets/profile/profile_stats_row.dart';
 import '../../widgets/profile/settings_card.dart';
+import 'certificat_detail_page.dart';
+import 'change_password_page.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
@@ -33,6 +35,10 @@ class ProfileScreen extends StatelessWidget {
         behavior: SnackBarBehavior.floating,
       ),
     );
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ChangePasswordPage()),
+    );
   }
 
   void _openCertificatePdf(BuildContext context, CertificateModel certificate) {
@@ -40,6 +46,12 @@ class ProfileScreen extends StatelessWidget {
       SnackBar(
         content: Text('Ouverture du PDF : ${certificate.title}'),
         behavior: SnackBarBehavior.floating,
+      ),
+    );
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CertificatDetailPage(certificate: certificate),
       ),
     );
   }
