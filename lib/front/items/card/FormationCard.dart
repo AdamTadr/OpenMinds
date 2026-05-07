@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.darts.dart';
-import 'package:open_minds/items/badge/StatusBadge.dart';
+import 'package:open_minds/front/items/badge/StatusBadge.dart';
 
 enum FormationContentType { texte, video, quiz, mixed }
 
@@ -34,7 +34,6 @@ class FormationCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Icône type de contenu
             Container(
               width: 40,
               height: 40,
@@ -49,8 +48,6 @@ class FormationCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-
-            // Titre + sous-titre + badge
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,8 +82,6 @@ class FormationCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-
-            // Chevron
             const Icon(
               Icons.chevron_right,
               color: AppColors.textHint,

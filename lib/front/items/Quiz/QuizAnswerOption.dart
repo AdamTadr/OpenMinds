@@ -38,7 +38,6 @@ class QuizAnswerOption extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Icône radio / check / cross
             Icon(
               icon ?? Icons.radio_button_unchecked,
               size: 18,

@@ -33,7 +33,6 @@ class QuizResultCard extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // Cercle de score
         Container(
           width: 110,
           height: 110,
@@ -53,8 +52,6 @@ class QuizResultCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-
-        // Label résultat
         Text(
           _resultLabel,
           style: const TextStyle(
@@ -72,8 +69,6 @@ class QuizResultCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-
-        // Stats bonnes réponses / secondes
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -89,8 +84,6 @@ class QuizResultCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 32),
-
-        // Bouton retour
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SizedBox(
