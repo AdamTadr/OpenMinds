@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../color/AppColors.darts.dart';
 import '../../data/mock_user_data.dart';
 import '../../models/user_model.dart';
-import '../../widgets/profile_avatar.dart';
-import '../../widgets/profile_save_button.dart';
-import '../../widgets/profile_text_field.dart';
+import '../../widgets/profile/profile_avatar.dart';
+import '../../widgets/profile/profile_save_button.dart';
+import '../../widgets/profile/profile_text_field.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});

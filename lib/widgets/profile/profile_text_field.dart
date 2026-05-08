@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../color/AppColors.darts.dart';
+import '../../../color/AppColors.darts.dart';
 
 class ProfileTextField extends StatelessWidget {
   final String label;

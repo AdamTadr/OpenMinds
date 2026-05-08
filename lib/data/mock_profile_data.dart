@@ -24,6 +24,7 @@ class MockProfileData {
       score: 87,
       pdfPath: '/mock/certificates/accueil_des_benevoles.pdf',
     ),
+
     CertificateModel(
       courseId: 2,
       title: 'Rôle du bénévole',
