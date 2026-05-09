@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../TestWidget.dart';
-import '../api/login.dart';
+import 'package:open_minds/TestWidget.dart';
+import 'package:open_minds/data/api/login.dart';
+import 'package:open_minds/front/items/common/AppToast.dart';
 
 class LoginController {
   final TextEditingController emailController = TextEditingController();
@@ -19,12 +20,12 @@ class LoginController {
 
     // 1. Validation locale
     if (email.isEmpty || password.isEmpty) {
-      _showToast(context, "Veuillez remplir tous les champs.");
+      AppToast.show(context, "Veuillez remplir tous les champs.");
       return;
     }
 
     if (!RegExp(r'.+@.+\..+').hasMatch(email)) {
-      _showToast(context, "L'email est invalide.");
+      AppToast.show(context, "L'email est invalide.");
       return;
     }
 
@@ -42,18 +43,7 @@ class LoginController {
     } else {
       // Message d'erreur si échec (identifiants incorrects ou serveur HS)
       if (!context.mounted) return;
-      _showToast(context, "Email ou mot de passe incorrect.");
+      AppToast.show(context, "Email ou mot de passe incorrect.");
     }
-  }
-
-  void _showToast(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.redAccent,
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 2),
-      ),
-    );
   }
 }

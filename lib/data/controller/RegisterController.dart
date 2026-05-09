@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../TestWidget.dart';
-import '../api/register.dart';
+import 'package:open_minds/TestWidget.dart';
+import 'package:open_minds/data/api/register.dart';
+import 'package:open_minds/front/items/common/AppToast.dart';
 
 class RegisterController {
   final TextEditingController nomController = TextEditingController();
@@ -28,11 +29,11 @@ class RegisterController {
     final confirmPassword = confirmPasswordController.text;
 
     if (nom.isEmpty || prenom.isEmpty || city.isEmpty || email.isEmpty || password.isEmpty) {
-      _showMsg(context, "Tous les champs sont requis.");
+      AppToast.show(context, "Tous les champs sont requis.");
       return;
     }
     if (password != confirmPassword) {
-      _showMsg(context, "Les mots de passe ne correspondent pas.");
+      AppToast.show(context, "Les mots de passe ne correspondent pas.");
       return;
     }
 
@@ -46,15 +47,7 @@ class RegisterController {
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const TestWidget()));
     } else {
       if (!context.mounted) return;
-      _showMsg(context, "Erreur lors de l'inscription. Vérifiez votre connexion ou vos identifiants.");
+      AppToast.show(context, "Erreur lors de l'inscription. Vérifiez votre connexion ou vos identifiants.");
     }
-  }
-
-  void _showMsg(BuildContext context, String m) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(m),
-      backgroundColor: Colors.redAccent,
-      behavior: SnackBarBehavior.floating,
-    ));
   }
 }
