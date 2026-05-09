@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.darts.dart';
-import '../../../models/certificate_model.dart';
-
-import '../../widgets/certification/certificat_card.dart';
-
-
-import '../../models/certificate_model.dart';
+import 'package:open_minds/data/models/certificate_model.dart';
+import 'package:open_minds/UI/widgets/certification/certificat_card.dart';
 
 /// Page de détail d'un certificat obtenu par le bénévole.
 ///

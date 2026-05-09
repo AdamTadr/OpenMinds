@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.darts.dart';
 
-import '../../../data/password_repository.dart';
-import '../../../domain/change_password_usecase.dart';
-import '../../change_password_controller.dart';
-import '../../widgets/password_field.dart';
+import 'package:open_minds/data/password_repository.dart';
+import 'package:open_minds/domain/change_password_usecase.dart';
+import 'package:open_minds/UI/screens/profile/change_password_controller.dart';
+import 'package:open_minds/UI/widgets/password_field.dart';
 
 /// Page "Changer le mot de passe" — présentation uniquement.
 /// Toute logique métier est dans [ChangePasswordController] / [ChangePasswordUseCase].

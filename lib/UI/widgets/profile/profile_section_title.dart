@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../color/AppColors.darts.dart';
+import '../../../color/AppColors.darts.dart';
 
 class ProfileSectionTitle extends StatelessWidget {
   final String title;

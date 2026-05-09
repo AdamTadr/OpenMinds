@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../data/password_repository.dart';
-import '../domain/change_password_usecase.dart';
+import '../../../../data/password_repository.dart';
+import '../../../../domain/change_password_usecase.dart';
 
 /// États possibles de la page changement de mot de passe.
 enum PasswordChangeStatus { idle, loading, success, error }

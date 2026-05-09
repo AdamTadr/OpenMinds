@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../color/AppColors.darts.dart';
+import '../../../color/AppColors.darts.dart';
 
 class AppBottomNavigationBar extends StatelessWidget {
   final int currentIndex;
@@ -14,6 +14,8 @@ class AppBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // ── Récupération de l'argument ─────────────────────────────────────────
+    // Adapte ici si le projet utilise GoRouter (extra) ou AutoRoute (args).
     return SafeArea(
       top: false,
       child: Container(

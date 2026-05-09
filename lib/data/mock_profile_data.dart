@@ -1,5 +1,5 @@
-import '../models/certificate_model.dart';
-import '../models/user_profile_model.dart';
+import 'models/certificate_model.dart';
+import 'models/user_profile_model.dart';
 
 class MockProfileData {
   const MockProfileData._();

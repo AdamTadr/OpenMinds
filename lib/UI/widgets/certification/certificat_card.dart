@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.darts.dart';
-import '../../models/certificate_model.dart';
+import 'package:open_minds/data/models/certificate_model.dart';
 
 
 /// Carte blanche arrondie affichant le résumé d'un certificat validé.

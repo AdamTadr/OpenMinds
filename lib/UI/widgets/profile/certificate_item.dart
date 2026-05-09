@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../color/AppColors.darts.dart';
-import '../../models/certificate_model.dart';
+import '../../../color/AppColors.darts.dart';
+import '../../../data/models/certificate_model.dart';
 
 class CertificateItem extends StatelessWidget {
   final CertificateModel certificate;

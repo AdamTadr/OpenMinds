@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/UI/formateur/creer_formation_screen.dart';
-import 'package:open_minds/screens/profile/profile_screen.dart';
+import 'package:open_minds/UI/screens/profile/profile_screen.dart';
 
 void main() {
   runApp(const MonApp());

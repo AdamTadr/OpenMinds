@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../color/AppColors.darts.dart';
-import '../../data/mock_user_data.dart';
-import '../../models/user_model.dart';
-import '../../widgets/profile/profile_avatar.dart';
-import '../../widgets/profile/profile_save_button.dart';
-import '../../widgets/profile/profile_text_field.dart';
+import 'package:open_minds/color/AppColors.darts.dart';
+import 'package:open_minds/data/mock_user_data.dart';
+import 'package:open_minds/data/models/user_model.dart';
+import 'package:open_minds/UI/widgets/profile/profile_avatar.dart';
+import 'package:open_minds/UI/widgets/profile/profile_save_button.dart';
+import 'package:open_minds/UI/widgets/profile/profile_text_field.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});

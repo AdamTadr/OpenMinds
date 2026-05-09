@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-
-import '../../color/AppColors.darts.dart';
-import '../../data/mock_profile_data.dart';
-import '../../models/certificate_model.dart';
-import '../../models/user_profile_model.dart';
-import '../../widgets/navigation/app_bottom_navigation_bar.dart';
-import '../../widgets/profile/certificate_card.dart';
-import '../../widgets/profile/profile_header.dart';
-import '../../widgets/profile/profile_section_title.dart';
-import '../../widgets/profile/profile_stats_row.dart';
-import '../../widgets/profile/settings_card.dart';
-import 'certificat_detail_page.dart';
-import 'change_password_page.dart';
+import 'package:open_minds/UI/screens/profile/edit_profile_screen.dart';
+import 'package:open_minds/color/AppColors.darts.dart';
+import 'package:open_minds/data/mock_profile_data.dart';
+import 'package:open_minds/data/models/certificate_model.dart';
+import 'package:open_minds/data/models/user_profile_model.dart';
+import 'package:open_minds/UI/widgets/navigation/app_bottom_navigation_bar.dart';
+import 'package:open_minds/UI/widgets/profile/certificate_card.dart';
+import 'package:open_minds/UI/widgets/profile/profile_header.dart';
+import 'package:open_minds/UI/widgets/profile/profile_section_title.dart';
+import 'package:open_minds/UI/widgets/profile/profile_stats_row.dart';
+import 'package:open_minds/UI/widgets/profile/settings_card.dart';
+import 'package:open_minds/UI/screens/profile/certificat_detail_page.dart';
+import 'package:open_minds/UI/screens/profile/change_password_page.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
@@ -25,6 +25,10 @@ class ProfileScreen extends StatelessWidget {
         content: Text('Ouverture des informations personnelles...'),
         behavior: SnackBarBehavior.floating,
       ),
+    );
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const EditProfileScreen()),
     );
   }
 
