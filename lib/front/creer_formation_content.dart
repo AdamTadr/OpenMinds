@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
-import 'package:open_minds/data/formateur_data.dart';
-import 'package:open_minds/data/section_data.dart';
-import 'package:open_minds/data/section_type.dart';
+import 'package:open_minds/color/AppColors.dart';
+import 'package:open_minds/data/models/formateur_data.dart';
+import 'package:open_minds/data/models/section_data.dart';
+import 'package:open_minds/data/enums/section_type.dart';
 import 'package:open_minds/front/items/list/AssigneItem.dart';
 import 'package:open_minds/front/items/badge/BadgeCount.dart';
 import 'package:open_minds/front/items/card/CustomCard.dart';
@@ -28,19 +28,19 @@ class _CreerFormationContentState extends State<CreerFormationContent> {
   String _format = 'Hybride (En ligne + Présentiel)';
 
   final List<FormateurData> _assignes = [
-    FormateurData(initiales: 'ML', nom: 'Marie Lambert', couleur: AppColors.primary),
+    const FormateurData(initiales: 'ML', nom: 'Marie Lambert', couleur: AppColors.primary),
   ];
 
   final List<FormateurData> _disponibles = [
-    FormateurData(initiales: 'TD', nom: 'Thomas Dubois', expertise: 'Expertise Générale', couleur: const Color(0xFF4CAF50)),
-    FormateurData(initiales: 'JL', nom: 'Julie Leroy',   expertise: 'Expertise Générale', couleur: const Color(0xFF9C27B0)),
-    FormateurData(initiales: 'PM', nom: 'Paul Martin',   expertise: 'Expertise Générale', couleur: const Color(0xFFFF9800)),
+    const FormateurData(initiales: 'TD', nom: 'Thomas Dubois', expertise: 'Expertise Générale', couleur: Color(0xFF4CAF50)),
+    const FormateurData(initiales: 'JL', nom: 'Julie Leroy',   expertise: 'Expertise Générale', couleur: Color(0xFF9C27B0)),
+    const FormateurData(initiales: 'PM', nom: 'Paul Martin',   expertise: 'Expertise Générale', couleur: Color(0xFFFF9800)),
   ];
 
   final List<SectionData> _sections = [
-    SectionData(titre: "Chapitre 1 : Posture de l'a...", type: SectionType.texte),
-    SectionData(titre: 'Vidéo explicative : Les bo...',  type: SectionType.video),
-    SectionData(titre: 'Quiz d\'évaluation final',        type: SectionType.quiz),
+    const SectionData(titre: "Chapitre 1 : Posture de l'a...", type: SectionType.texte),
+    const SectionData(titre: 'Vidéo explicative : Les bo...',  type: SectionType.video),
+    const SectionData(titre: 'Quiz d\'évaluation final',        type: SectionType.quiz),
   ];
 
   @override
@@ -118,7 +118,7 @@ class _CreerFormationContentState extends State<CreerFormationContent> {
         const SizedBox(height: 16),
         const FieldLabel('Description courte'),
         const SizedBox(height: 6),
-        InputField(hint: 'Objectifs et résumé de la formation...', maxLines: 4),
+        const InputField(hint: 'Objectifs et résumé de la formation...', maxLines: 4),
       ],
     ),
   );

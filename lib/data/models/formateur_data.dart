@@ -6,7 +6,7 @@ class FormateurData {
   final String expertise;
   final Color couleur;
 
-  FormateurData({
+  const FormateurData({
     required this.initiales,
     required this.nom,
     this.expertise = '',

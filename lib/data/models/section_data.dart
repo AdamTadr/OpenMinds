@@ -1,10 +1,10 @@
-import 'package:open_minds/data/section_type.dart';
+import 'package:open_minds/data/enums/section_type.dart';
 
 class SectionData {
   final String titre;
   final SectionType type;
 
-  SectionData({
+  const SectionData({
     required this.titre,
     required this.type,
   });

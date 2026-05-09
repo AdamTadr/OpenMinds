@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
-import 'package:open_minds/data/type_contenu.dart';
+import 'package:open_minds/data/enums/type_contenu.dart';
 import 'package:open_minds/front/items/common/ToolbarDivider.dart';
+
+import '../color/AppColors.dart';
 
 class EditerSectionContent extends StatefulWidget {
   const EditerSectionContent({super.key});

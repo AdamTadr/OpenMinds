@@ -1,115 +1,89 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
+import 'package:open_minds/color/AppColors.dart';
+import 'package:open_minds/data/models/menu_entry.dart';
 import 'package:open_minds/front/creer_formation_content.dart';
 import 'package:open_minds/front/editer_section_content.dart';
 import 'package:open_minds/front/items/common/ScreenLabel.dart';
-
-// ══════════════════════════════════════════════════════════════════════════════
-// TestWidget – affiche les deux écrans à la suite en scroll vertical
-// ══════════════════════════════════════════════════════════════════════════════
+import 'package:open_minds/front/items/list/MenuEntryTile.dart';
+import 'package:open_minds/screens/gestion_session_page.dart';
+import 'package:open_minds/screens/fiche_presence_page.dart';
+import 'package:open_minds/screens/mes_sessions_page.dart';
+import 'package:open_minds/screens/statistiques_page.dart';
 
 class TestWidget extends StatelessWidget {
   const TestWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final menuEntries = [
+      const MenuEntry(
+        title: 'Gestion de session',
+        subtitle: 'Liste d\'appel — Formateur',
+        icon: Icons.checklist_rounded,
+        color: Color(0xFF3B5BDB),
+        page: GestionSessionPage(),
+      ),
+      const MenuEntry(
+        title: 'Fiche de présence',
+        subtitle: 'Marquer présent/absent — Formateur',
+        icon: Icons.person_pin_rounded,
+        color: Color(0xFF10B981),
+        page: FichePresencePage(),
+      ),
+      const MenuEntry(
+        title: 'Mes Sessions',
+        subtitle: 'Liste des sessions — Formateur',
+        icon: Icons.event_note_rounded,
+        color: Color(0xFFF59E0B),
+        page: MesSessionsPage(),
+      ),
+      const MenuEntry(
+        title: 'Statistiques',
+        subtitle: 'Tableau de bord global — Admin',
+        icon: Icons.bar_chart_rounded,
+        color: Color(0xFF8B5CF6),
+        page: StatistiquesPage(),
+      ),
+    ];
+
     return Scaffold(
       backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: AppColors.background,
+        elevation: 0,
+        title: const Text(
+          '🧪 OpenMinds Test Lab',
+          style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w800),
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              ScreenLabel('Widget 1 – Créer une formation'),
-              CreerFormationContent(),
-              Divider(height: 32, thickness: 2, color: AppColors.border),
-              ScreenLabel('Widget 2 – Éditeur de section'),
-              EditerSectionContent(),
-              SizedBox(height: 32),
+            children: [
+              const ScreenLabel('Navigation vers les pages'),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  children: menuEntries.map((entry) => MenuEntryTile(
+                    entry: entry,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => entry.page),
+                    ),
+                  )).toList(),
+                ),
+              ),
+              const Divider(height: 32, thickness: 2, color: AppColors.border),
+              const ScreenLabel('Widget 1 – Créer une formation'),
+              const CreerFormationContent(),
+              const Divider(height: 32, thickness: 2, color: AppColors.border),
+              const ScreenLabel('Widget 2 – Éditeur de section'),
+              const EditerSectionContent(),
+              const SizedBox(height: 32),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-// ══════════════════════════════════════════════════════════════════════════════
-// Écran 1 : Créer une formation
-// ══════════════════════════════════════════════════════════════════════════════
-
-class CreerFormationScreen extends StatelessWidget {
-  const CreerFormationScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.textPrimary, size: 20),
-          onPressed: () => Navigator.of(context).maybePop(),
-        ),
-      ),
-      body: const SingleChildScrollView(
-        child: CreerFormationContent(),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 3,
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.white,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.textSecondary,
-        selectedFontSize: 11,
-        unselectedFontSize: 11,
-        elevation: 8,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined),      activeIcon: Icon(Icons.home),      label: 'Accueil'),
-          BottomNavigationBarItem(icon: Icon(Icons.bar_chart_outlined),  activeIcon: Icon(Icons.bar_chart), label: 'Stats'),
-          BottomNavigationBarItem(icon: Icon(Icons.menu_book_outlined),  activeIcon: Icon(Icons.menu_book), label: 'Cours'),
-          BottomNavigationBarItem(icon: Icon(Icons.people_outlined),     activeIcon: Icon(Icons.people),    label: 'Sessions'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline),      activeIcon: Icon(Icons.person),    label: 'Profil'),
-        ],
-      ),
-    );
-  }
-}
-
-// ══════════════════════════════════════════════════════════════════════════════
-// Écran 2 : Éditeur de section
-// ══════════════════════════════════════════════════════════════════════════════
-
-class EditerSectionScreen extends StatelessWidget {
-  const EditerSectionScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: Padding(
-          padding: const EdgeInsets.all(10),
-          child: GestureDetector(
-            onTap: () => Navigator.of(context).maybePop(),
-            child: Container(
-              decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-              child: const Icon(Icons.arrow_back_ios_new, color: AppColors.white, size: 16),
-            ),
-          ),
-        ),
-        title: const Text(
-          'Éditeur de section',
-          style: TextStyle(color: AppColors.textPrimary, fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-      ),
-      body: const SingleChildScrollView(
-        child: EditerSectionContent(),
       ),
     );
   }

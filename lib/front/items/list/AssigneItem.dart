@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
-import 'package:open_minds/data/formateur_data.dart';
+import 'package:open_minds/color/AppColors.dart';
+import 'package:open_minds/data/models/formateur_data.dart';
 import 'package:open_minds/front/items/common/avatar.dart';
 
 class AssigneItem extends StatelessWidget {
