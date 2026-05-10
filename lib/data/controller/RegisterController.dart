@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/test_widget.dart';
-import 'package:open_minds/data/api/register.dart';
-import 'package:open_minds/front/items/common/AppToast.dart';
+import 'package:open_minds/front/join_group_page.dart';
+import '../api/register.dart';
+import '../../front/items/common/AppToast.dart';
 
 class RegisterController {
   final TextEditingController nomController = TextEditingController();
@@ -44,7 +44,11 @@ class RegisterController {
 
     if (success) {
       if (!context.mounted) return;
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const TestWidget()));
+      // Après inscription, on va vers la page pour rejoindre un groupe
+      Navigator.pushReplacement(
+          context, 
+          MaterialPageRoute(builder: (context) => const JoinGroupPage())
+      );
     } else {
       if (!context.mounted) return;
       AppToast.show(context, "Erreur lors de l'inscription. Vérifiez votre connexion ou vos identifiants.");

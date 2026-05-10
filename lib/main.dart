@@ -32,7 +32,8 @@ class MonApp extends StatelessWidget {
         ),
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: isConnected ? const TestWidget() : const LoginPage(),
+      home : const LoginPage()
+      // home: isConnected ? const TestWidget() : const LoginPage(),
     );
   }
 }

@@ -6,6 +6,7 @@ class User {
   final String firstname;
   final String email;
   final String token;
+  int? idGroup; // Ajout de l'ID du groupe
 
   static User? currentUser;
 
@@ -15,10 +16,10 @@ class User {
     required this.firstname,
     required this.email,
     required this.token,
+    this.idGroup,
   });
 
   factory User.fromJson(Map<String, dynamic> json, String token) {
-    // print pour debug
     print("Construction de l'objet User pour: ${json['email']} avec token: $token");
     
     return User(
@@ -27,6 +28,7 @@ class User {
       firstname: json['prenom'] ?? '',
       email: json['email'] ?? '',
       token: token,
+      idGroup: json['id_group'] != null ? int.tryParse(json['id_group'].toString()) : null,
     );
   }
 
