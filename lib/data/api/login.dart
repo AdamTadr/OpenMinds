@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:open_minds/data/api/config.dart';
-import 'package:open_minds/data/User.dart';
+import 'config.dart';
+import '../user.dart';
 
 class LoginApi {
   static const String _url = "${Config.baseUrl}/login.php";
@@ -20,7 +20,10 @@ class LoginApi {
         final Map<String, dynamic> data = json.decode(response.body);
 
         if (data['success'] == true) {
-          User.currentUser = User.fromJson(data['user']);
+          // On récupère le token et les données utilisateur
+          String token = data['token'] ?? '';
+          User.currentUser = User.fromJson(data['user'], token);
+          await User.saveToken(data['token']);
           return true;
         } else {
           print("Erreur : ${data['message']}");

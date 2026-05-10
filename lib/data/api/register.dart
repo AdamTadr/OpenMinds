@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:open_minds/data/api/config.dart';
-import 'package:open_minds/data/User.dart';
+import 'package:open_minds/data/user.dart';
 
 class RegisterApi {
   static const String _url = "${Config.baseUrl}/register.php";
@@ -28,7 +28,8 @@ class RegisterApi {
         final Map<String, dynamic> data = json.decode(response.body);
 
         if (data['success'] == true) {
-          User.currentUser = User.fromJson(data['user']);
+          User.currentUser = User.fromJson(data['user'],data['token']);
+          await User.saveToken(data['token']);
           return true;
         } else {
           print("Erreur API : ${data['message']}");

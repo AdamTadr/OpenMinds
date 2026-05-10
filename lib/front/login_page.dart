@@ -8,7 +8,7 @@ import 'package:open_minds/front/items/text/Heading.dart';
 import 'package:open_minds/front/items/button/PrimaryButton.dart';
 
 import '../data/controller/LoginController.dart';
-import 'RegisterPage.dart';
+import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

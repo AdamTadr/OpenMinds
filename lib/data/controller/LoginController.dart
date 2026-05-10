@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/TestWidget.dart';
+import 'package:open_minds/test_widget.dart';
 import 'package:open_minds/data/api/login.dart';
 import 'package:open_minds/front/items/common/AppToast.dart';
 

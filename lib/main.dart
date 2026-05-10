@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/TestWidget.dart';
+import 'package:open_minds/data/api/auth_service.dart';
+import 'package:open_minds/test_widget.dart';
 
-import 'front/LoginPage.dart';
+import 'front/login_page.dart';
 
-void main() {
-  runApp(const MonApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+
+  bool isConnected = await AuthService.tryAutoLogin();
+
+  runApp(MonApp(isConnected: isConnected));
 }
 
 class MonApp extends StatelessWidget {
-  const MonApp({super.key});
+  final bool isConnected;
+
+  const MonApp({super.key, required this.isConnected});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +32,7 @@ class MonApp extends StatelessWidget {
         ),
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: const LoginPage(),
+      home: isConnected ? const TestWidget() : const LoginPage(),
     );
   }
 }
