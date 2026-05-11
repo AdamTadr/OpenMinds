@@ -7,6 +7,8 @@ import 'package:open_minds/UI/widgets/profile/profile_avatar.dart';
 import 'package:open_minds/UI/widgets/profile/profile_save_button.dart';
 import 'package:open_minds/UI/widgets/profile/profile_text_field.dart';
 
+import '../../../data/user_service.dart';
+
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -15,27 +17,34 @@ class EditProfileScreen extends StatefulWidget {
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
-  final MockUserData _mockUserData = const MockUserData();
+  // ---------------------------------------------------------------
+  // Services et état
+  // ---------------------------------------------------------------
+  final UserService _userService = UserService();
 
-  late final UserModel _user;
+  // TODO : remplacer par l'id de l'utilisateur connecté
+  final int _currentUserId = 1;
 
-  late final TextEditingController _firstNameController;
-  late final TextEditingController _lastNameController;
-  late final TextEditingController _emailController;
-  late final TextEditingController _phoneController;
-  late final TextEditingController _cityController;
+  UserModel? _user;
+  bool _isLoading = true;
+  bool _isSaving  = false;
 
+  // ---------------------------------------------------------------
+  // Contrôleurs de formulaire
+  // ---------------------------------------------------------------
+  final _firstNameController = TextEditingController();
+  final _lastNameController  = TextEditingController();
+  final _emailController     = TextEditingController();
+  final _phoneController     = TextEditingController();
+  final _cityController      = TextEditingController();
+
+  // ---------------------------------------------------------------
+  // Cycle de vie
+  // ---------------------------------------------------------------
   @override
   void initState() {
     super.initState();
-
-    _user = _mockUserData.getCurrentUser();
-
-    _firstNameController = TextEditingController(text: _user.firstName);
-    _lastNameController = TextEditingController(text: _user.lastName);
-    _emailController = TextEditingController(text: _user.email);
-    _phoneController = TextEditingController(text: _user.phone);
-    _cityController = TextEditingController(text: _user.city);
+    _loadProfile();
   }
 
   @override
@@ -45,158 +54,128 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _emailController.dispose();
     _phoneController.dispose();
     _cityController.dispose();
-
     super.dispose();
   }
 
-  void _saveProfile() {
-    final updatedUser = _user.copyWith(
-      firstName: _firstNameController.text.trim(),
-      lastName: _lastNameController.text.trim(),
-      email: _emailController.text.trim(),
-      phone: _phoneController.text.trim(),
-      city: _cityController.text.trim(),
-    );
+  // ---------------------------------------------------------------
+  // Chargement du profil depuis l'API
+  // ---------------------------------------------------------------
+  Future<void> _loadProfile() async {
+    setState(() => _isLoading = true);
+    try {
+      // Chargement du profil depuis l'API
+      final user = await _userService.getUserProfile(_currentUserId);
 
-    // Pour une future intégration API :
-    // envoyer updatedUser.toJson() vers le service utilisateur.
+      setState(() {
+        _user = user;
+        _firstNameController.text = user.firstName;
+        _lastNameController.text  = user.lastName;
+        _emailController.text     = user.email;
+        _phoneController.text     = user.phone;
+        _cityController.text      = user.city;
+      });
+    } catch (e) {
+      _showSnackBar('Erreur lors du chargement : ${e.toString()}', isError: true);
+    } finally {
+      setState(() => _isLoading = false);
+    }
+  }
 
+  // ---------------------------------------------------------------
+  // Sauvegarde du profil vers l'API
+  // ---------------------------------------------------------------
+  Future<void> _saveProfile() async {
+    if (_user == null) return;
+
+    setState(() => _isSaving = true);
+    try {
+      final updatedUser = _user!.copyWith(
+        firstName: _firstNameController.text.trim(),
+        lastName:  _lastNameController.text.trim(),
+        email:     _emailController.text.trim(),
+        phone:     _phoneController.text.trim(),
+        city:      _cityController.text.trim(),
+      );
+
+      // Sauvegarde du profil vers l'API
+      final savedUser = await _userService.updateUserProfile(
+        _currentUserId,
+        updatedUser,
+      );
+
+      setState(() => _user = savedUser);
+      _showSnackBar('Profil mis à jour avec succès !');
+    } catch (e) {
+      _showSnackBar('Erreur lors de la sauvegarde : ${e.toString()}', isError: true);
+    } finally {
+      setState(() => _isSaving = false);
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // Utilitaires UI
+  // ---------------------------------------------------------------
+  void _showSnackBar(String message, {bool isError = false}) {
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        backgroundColor: AppColors.primary,
-        content: Text(
-          'Profil de ${updatedUser.firstName} ${updatedUser.lastName} sauvegardé.',
-          style: const TextStyle(
-            color: AppColors.white,
-          ),
-        ),
+        content: Text(message),
+        backgroundColor: isError ? Colors.red : Colors.green,
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 3),
       ),
     );
   }
 
-  void _goBack() {
-    Navigator.of(context).maybePop();
-  }
-
+  // ---------------------------------------------------------------
+  // Build
+  // ---------------------------------------------------------------
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.surface,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 32,
-            vertical: 24,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: InkWell(
-                  onTap: _goBack,
-                  borderRadius: BorderRadius.circular(24),
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.primary,
-                    ),
-                    child: const Icon(
-                      Icons.chevron_left,
-                      color: AppColors.white,
-                      size: 34,
-                    ),
-                  ),
-                ),
-              ),
+      appBar: AppBar(title: const Text('Modifier mon profil')),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            // Avatar avec initiales — inchangé
+            ProfileAvatar(initials: _user?.initials ?? ''),
+            const SizedBox(height: 24),
 
-              const SizedBox(height: 10),
+            // Champs du formulaire — widgets inchangés
+            ProfileTextField(
+              controller: _firstNameController,
+              label: 'Prénom',
+            ),
+            ProfileTextField(
+              controller: _lastNameController,
+              label: 'Nom',
+            ),
+            ProfileTextField(
+              controller: _emailController,
+              label: 'Email',
+              keyboardType: TextInputType.emailAddress,
+            ),
+            ProfileTextField(
+              controller: _phoneController,
+              label: 'Téléphone',
+              keyboardType: TextInputType.phone,
+            ),
+            ProfileTextField(
+              controller: _cityController,
+              label: 'Ville',
+            ),
+            const SizedBox(height: 32),
 
-              ProfileAvatar(initials: _user.initials),
-
-              const SizedBox(height: 26),
-
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Modifier l’image',
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 31,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  Icon(
-                    Icons.edit_outlined,
-                    color: AppColors.textPrimary,
-                    size: 34,
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 34),
-
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.textPrimary.withOpacity(0.18),
-                      blurRadius: 8,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    ProfileTextField(
-                      label: 'Prénom',
-                      controller: _firstNameController,
-                    ),
-                    const SizedBox(height: 28),
-
-                    ProfileTextField(
-                      label: 'Nom',
-                      controller: _lastNameController,
-                    ),
-                    const SizedBox(height: 28),
-
-                    ProfileTextField(
-                      label: 'Adresse e-mail',
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                    ),
-                    const SizedBox(height: 28),
-
-                    ProfileTextField(
-                      label: 'Téléphone',
-                      controller: _phoneController,
-                      keyboardType: TextInputType.phone,
-                    ),
-                    const SizedBox(height: 28),
-
-                    ProfileTextField(
-                      label: 'Ville',
-                      controller: _cityController,
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 44),
-
-              ProfileSaveButton(
-                onPressed: _saveProfile,
-              ),
-            ],
-          ),
+            // Bouton de sauvegarde — widget inchangé
+            ProfileSaveButton(
+              onPressed: _isSaving
+                  ? () {}                          // bouton inactif visuellement
+                  : () { _saveProfile(); },        // VoidCallback non-nullable
+            ),
+          ],
         ),
       ),
     );
