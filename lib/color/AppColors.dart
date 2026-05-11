@@ -19,7 +19,7 @@ class AppColors {
   static const warning = Color(0xFFFBBC04);
 
   // Fond
-  static const background = Color(0xFFF0F4FF);
+  static const background = Color(0xFFF6F4F2);
   static const surface    = Color(0xFFF8F9FA);
   static const white      = Color(0xFFFFFFFF);
 
