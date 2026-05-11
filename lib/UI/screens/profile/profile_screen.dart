@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:open_minds/UI/screens/profile/certificat_detail_page.dart';
+import 'package:open_minds/UI/screens/profile/change_password_page.dart';
 import 'package:open_minds/UI/screens/profile/edit_profile_screen.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
-import 'package:open_minds/data/mock_profile_data.dart';
-import 'package:open_minds/data/models/certificate_model.dart';
-import 'package:open_minds/data/models/user_profile_model.dart';
 import 'package:open_minds/UI/widgets/navigation/app_bottom_navigation_bar.dart';
 import 'package:open_minds/UI/widgets/profile/certificate_card.dart';
 import 'package:open_minds/UI/widgets/profile/profile_header.dart';
 import 'package:open_minds/UI/widgets/profile/profile_section_title.dart';
 import 'package:open_minds/UI/widgets/profile/profile_stats_row.dart';
 import 'package:open_minds/UI/widgets/profile/settings_card.dart';
-import 'package:open_minds/UI/screens/profile/certificat_detail_page.dart';
-import 'package:open_minds/UI/screens/profile/change_password_page.dart';
+import 'package:open_minds/color/AppColors.dart';
+import 'package:open_minds/data/mock_profile_data.dart';
+import 'package:open_minds/data/models/certificate_model.dart';
+import 'package:open_minds/data/models/user_profile_model.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
@@ -89,10 +89,8 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 12),
               CertificateCard(
                 certificates: certificates,
-                onPdfTap: (certificate) => _openCertificatePdf(
-                  context,
-                  certificate,
-                ),
+                onPdfTap: (certificate) =>
+                    _openCertificatePdf(context, certificate),
               ),
               const SizedBox(height: 34),
               const ProfileSectionTitle(title: 'NOTIFICATIONS'),

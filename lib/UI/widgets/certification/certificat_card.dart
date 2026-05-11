@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
+import 'package:open_minds/color/AppColors.dart';
 import 'package:open_minds/data/models/certificate_model.dart';
 
 

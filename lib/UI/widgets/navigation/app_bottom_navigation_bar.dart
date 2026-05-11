@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../color/AppColors.darts.dart';
+import '../../../color/AppColors.dart';
 
 class AppBottomNavigationBar extends StatelessWidget {
   final int currentIndex;

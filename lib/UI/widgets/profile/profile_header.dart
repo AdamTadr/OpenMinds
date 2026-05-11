@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../color/AppColors.darts.dart';
+import '../../../color/AppColors.dart';
 import '../../../data/models/user_profile_model.dart';
 
 class ProfileHeader extends StatelessWidget {

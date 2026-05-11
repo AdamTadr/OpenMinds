@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
-
-import 'package:open_minds/data/password_repository.dart';
-import 'package:open_minds/domain/change_password_usecase.dart';
 import 'package:open_minds/UI/screens/profile/change_password_controller.dart';
 import 'package:open_minds/UI/widgets/password_field.dart';
+import 'package:open_minds/color/AppColors.dart';
+import 'package:open_minds/data/password_repository.dart';
+import 'package:open_minds/domain/change_password_usecase.dart';
 
 /// Page "Changer le mot de passe" — présentation uniquement.
 /// Toute logique métier est dans [ChangePasswordController] / [ChangePasswordUseCase].
@@ -36,10 +35,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
 
     if (errorMsg != null) {
       // Cas erreur — SnackBar rouge
-      _showSnackBar(
-        message: errorMsg,
-        isError: true,
-      );
+      _showSnackBar(message: errorMsg, isError: true);
     } else {
       // Cas succès — SnackBar vert + retour arrière
       _showSnackBar(

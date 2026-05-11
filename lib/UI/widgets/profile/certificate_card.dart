@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../color/AppColors.darts.dart';
+import '../../../color/AppColors.dart';
 import '../../../data/models/certificate_model.dart';
 import 'certificate_item.dart';
 

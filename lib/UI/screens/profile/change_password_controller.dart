@@ -29,10 +29,15 @@ class ChangePasswordController extends ChangeNotifier {
 
   // ── Getters ───────────────────────────────────────────────
   PasswordChangeStatus get status => _status;
+
   String get errorMessage => _errorMessage;
+
   bool get isLoading => _status == PasswordChangeStatus.loading;
+
   bool get showCurrent => _showCurrent;
+
   bool get showNew => _showNew;
+
   bool get showConfirm => _showConfirm;
 
   // ── Actions ───────────────────────────────────────────────

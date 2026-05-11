@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
-import 'package:open_minds/data/models/certificate_model.dart';
 import 'package:open_minds/UI/widgets/certification/certificat_card.dart';
+import 'package:open_minds/color/AppColors.dart';
+import 'package:open_minds/data/models/certificate_model.dart';
 
 /// Page de détail d'un certificat obtenu par le bénévole.
 ///
@@ -19,7 +19,6 @@ class CertificatDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     // ── Récupération de l'argument ─────────────────────────────────────────
     // Adapte ici si le projet utilise GoRouter (extra) ou AutoRoute (args).
-
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -136,11 +135,7 @@ class _CertificatIcon extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.background, width: 2),
             ),
-            child: const Icon(
-              Icons.check,
-              color: Colors.white,
-              size: 16,
-            ),
+            child: const Icon(Icons.check, color: Colors.white, size: 16),
           ),
         ),
       ],
@@ -182,10 +177,7 @@ class _DownloadButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         child: const Text('Télécharger le PDF'),
       ),

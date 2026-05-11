@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.darts.dart';
+import 'package:open_minds/color/AppColors.dart';
 
 /// Champ de saisie de mot de passe réutilisable.
 /// Gère label, obscureText et toggle visibilité — aucune logique métier.

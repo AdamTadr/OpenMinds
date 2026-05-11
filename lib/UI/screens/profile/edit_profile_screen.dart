@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-
-import 'package:open_minds/color/AppColors.darts.dart';
-import 'package:open_minds/data/mock_user_data.dart';
-import 'package:open_minds/data/models/user_model.dart';
 import 'package:open_minds/UI/widgets/profile/profile_avatar.dart';
 import 'package:open_minds/UI/widgets/profile/profile_save_button.dart';
 import 'package:open_minds/UI/widgets/profile/profile_text_field.dart';
+import 'package:open_minds/data/models/user_model.dart';
 
 import '../../../data/user_service.dart';
 
@@ -27,16 +24,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   UserModel? _user;
   bool _isLoading = true;
-  bool _isSaving  = false;
+  bool _isSaving = false;
 
   // ---------------------------------------------------------------
   // Contrôleurs de formulaire
   // ---------------------------------------------------------------
   final _firstNameController = TextEditingController();
-  final _lastNameController  = TextEditingController();
-  final _emailController     = TextEditingController();
-  final _phoneController     = TextEditingController();
-  final _cityController      = TextEditingController();
+  final _lastNameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _cityController = TextEditingController();
 
   // ---------------------------------------------------------------
   // Cycle de vie
@@ -69,13 +66,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       setState(() {
         _user = user;
         _firstNameController.text = user.firstName;
-        _lastNameController.text  = user.lastName;
-        _emailController.text     = user.email;
-        _phoneController.text     = user.phone;
-        _cityController.text      = user.city;
+        _lastNameController.text = user.lastName;
+        _emailController.text = user.email;
+        _phoneController.text = user.phone;
+        _cityController.text = user.city;
       });
     } catch (e) {
-      _showSnackBar('Erreur lors du chargement : ${e.toString()}', isError: true);
+      _showSnackBar(
+        'Erreur lors du chargement : ${e.toString()}',
+        isError: true,
+      );
     } finally {
       setState(() => _isLoading = false);
     }
@@ -91,10 +91,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     try {
       final updatedUser = _user!.copyWith(
         firstName: _firstNameController.text.trim(),
-        lastName:  _lastNameController.text.trim(),
-        email:     _emailController.text.trim(),
-        phone:     _phoneController.text.trim(),
-        city:      _cityController.text.trim(),
+        lastName: _lastNameController.text.trim(),
+        email: _emailController.text.trim(),
+        phone: _phoneController.text.trim(),
+        city: _cityController.text.trim(),
       );
 
       // Sauvegarde du profil vers l'API
@@ -106,7 +106,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       setState(() => _user = savedUser);
       _showSnackBar('Profil mis à jour avec succès !');
     } catch (e) {
-      _showSnackBar('Erreur lors de la sauvegarde : ${e.toString()}', isError: true);
+      _showSnackBar(
+        'Erreur lors de la sauvegarde : ${e.toString()}',
+        isError: true,
+      );
     } finally {
       setState(() => _isSaving = false);
     }
@@ -137,47 +140,46 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            // Avatar avec initiales — inchangé
-            ProfileAvatar(initials: _user?.initials ?? ''),
-            const SizedBox(height: 24),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  // Avatar avec initiales — inchangé
+                  ProfileAvatar(initials: _user?.initials ?? ''),
+                  const SizedBox(height: 24),
 
-            // Champs du formulaire — widgets inchangés
-            ProfileTextField(
-              controller: _firstNameController,
-              label: 'Prénom',
-            ),
-            ProfileTextField(
-              controller: _lastNameController,
-              label: 'Nom',
-            ),
-            ProfileTextField(
-              controller: _emailController,
-              label: 'Email',
-              keyboardType: TextInputType.emailAddress,
-            ),
-            ProfileTextField(
-              controller: _phoneController,
-              label: 'Téléphone',
-              keyboardType: TextInputType.phone,
-            ),
-            ProfileTextField(
-              controller: _cityController,
-              label: 'Ville',
-            ),
-            const SizedBox(height: 32),
+                  // Champs du formulaire — widgets inchangés
+                  ProfileTextField(
+                    controller: _firstNameController,
+                    label: 'Prénom',
+                  ),
+                  ProfileTextField(
+                    controller: _lastNameController,
+                    label: 'Nom',
+                  ),
+                  ProfileTextField(
+                    controller: _emailController,
+                    label: 'Email',
+                    keyboardType: TextInputType.emailAddress,
+                  ),
+                  ProfileTextField(
+                    controller: _phoneController,
+                    label: 'Téléphone',
+                    keyboardType: TextInputType.phone,
+                  ),
+                  ProfileTextField(controller: _cityController, label: 'Ville'),
+                  const SizedBox(height: 32),
 
-            // Bouton de sauvegarde — widget inchangé
-            ProfileSaveButton(
-              onPressed: _isSaving
-                  ? () {}                          // bouton inactif visuellement
-                  : () { _saveProfile(); },        // VoidCallback non-nullable
+                  // Bouton de sauvegarde — widget inchangé
+                  ProfileSaveButton(
+                    onPressed: _isSaving
+                        ? () {} // bouton inactif visuellement
+                        : () {
+                            _saveProfile();
+                          }, // VoidCallback non-nullable
+                  ),
+                ],
+              ),
             ),
-          ],
-        ),
-      ),
     );
   }
 }
