@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.darts.dart';
 import 'package:open_minds/data/models/certificate_model.dart';
 import 'package:open_minds/UI/widgets/certification/certificat_card.dart';
+import 'package:open_minds/services/certificate_pdf_generator.dart';
 
 /// Page de détail d'un certificat obtenu par le bénévole.
 ///
@@ -149,23 +150,36 @@ class _CertificatIcon extends StatelessWidget {
 }
 
 /// Bouton pleine largeur "Télécharger le PDF".
-/// Affiche un SnackBar en attendant l'intégration back.
-class _DownloadButton extends StatelessWidget {
+/// Génère le PDF à la volée et ouvre le partage système.
+class _DownloadButton extends StatefulWidget {
   final CertificateModel certificate;
 
   const _DownloadButton({required this.certificate});
 
-  void _onPressed(BuildContext context) {
-    // TODO(back): GET /api/certificats/{courseId}/pdf
-    // utiliser certificate.pdfPath comme fallback local
-    // ouvrir via url_launcher ou flutter_pdfview
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Téléchargement disponible après intégration back'),
-        duration: Duration(seconds: 3),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+  @override
+  State<_DownloadButton> createState() => _DownloadButtonState();
+}
+
+class _DownloadButtonState extends State<_DownloadButton> {
+  bool _isGenerating = false;
+
+  Future<void> _onPressed() async {
+    setState(() => _isGenerating = true);
+    try {
+      await CertificatePdfGenerator.generateAndShare(widget.certificate);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Erreur lors de la génération : $e'),
+            backgroundColor: AppColors.error,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isGenerating = false);
+    }
   }
 
   @override
@@ -174,9 +188,10 @@ class _DownloadButton extends StatelessWidget {
       width: double.infinity,
       height: 52,
       child: ElevatedButton(
-        onPressed: () => _onPressed(context),
+        onPressed: _isGenerating ? null : _onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
+          disabledBackgroundColor: AppColors.primaryLight,
           foregroundColor: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -187,7 +202,23 @@ class _DownloadButton extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        child: const Text('Télécharger le PDF'),
+        child: _isGenerating
+            ? const SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: AppColors.primary,
+                ),
+              )
+            : const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.download_rounded, size: 20),
+                  SizedBox(width: 8),
+                  Text('Télécharger le PDF'),
+                ],
+              ),
       ),
     );
   }

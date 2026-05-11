@@ -19,7 +19,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   // Assemblage des dépendances ici (pas d'injection framework pour rester
   // minimaliste et académique — à remplacer par un Provider/GetIt en prod).
   late final ChangePasswordController _controller = ChangePasswordController(
-    ChangePasswordUseCase(PasswordRepositoryMock()),
+    ChangePasswordUseCase(PasswordRepositoryHttp()),
   );
 
   @override

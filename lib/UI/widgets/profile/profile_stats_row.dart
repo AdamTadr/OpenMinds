@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../data/models/user_profile_model.dart';
+// import '../../../data/models/user_profile_model.dart';
 import 'profile_stat_card.dart';
+import '../../../data/user.dart';
+
 
 class ProfileStatsRow extends StatelessWidget {
-  final UserProfileModel user;
+  final User user;
 
   const ProfileStatsRow({
     super.key,

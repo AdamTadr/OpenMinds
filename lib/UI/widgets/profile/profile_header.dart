@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../color/AppColors.darts.dart';
-import '../../../data/models/user_profile_model.dart';
+// import '../../../data/models/user_profile_model.dart';
+import '../../../data/user.dart';
+
 
 class ProfileHeader extends StatelessWidget {
-  final UserProfileModel user;
+  final User user;
 
   const ProfileHeader({
     super.key,

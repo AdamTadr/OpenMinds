@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'config.dart';
+import 'user.dart';
 
 /// Interface du repository — l'implémentation HTTP remplacera le mock
 /// sans toucher aux couches domain / presentation.
@@ -34,7 +38,46 @@ class ServerException implements Exception {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Implémentation MOCK — à remplacer par PasswordRepositoryHttp
+// Implémentation HTTP
+// ─────────────────────────────────────────────────────────────
+
+class PasswordRepositoryHttp implements PasswordRepository {
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse('${Config.baseUrl}/change_password.php'),
+        body: {
+          'token':           User.currentUser?.token ?? '',
+          'currentPassword': currentPassword,
+          'newPassword':     newPassword,
+        },
+      ).timeout(const Duration(seconds: 10));
+
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+
+      if (response.statusCode == 401 || data['message'] == 'wrong_password') {
+        throw const WrongPasswordException();
+      }
+
+      if (data['success'] != true) {
+        throw ServerException(data['message'] as String? ?? 'Erreur inconnue.');
+      }
+    } on WrongPasswordException {
+      rethrow;
+    } on ServerException {
+      rethrow;
+    } catch (_) {
+      throw const ServerException('Impossible de contacter le serveur.');
+    }
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Implémentation MOCK — conservée pour les tests unitaires
 // ─────────────────────────────────────────────────────────────
 
 class PasswordRepositoryMock implements PasswordRepository {
