@@ -3,6 +3,8 @@ import 'package:open_minds/test_widget.dart';
 import 'package:open_minds/data/api/login.dart';
 import 'package:open_minds/front/items/common/AppToast.dart';
 
+import '../../screens/etat_formations.dart';
+
 class LoginController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -38,7 +40,7 @@ class LoginController {
       if (!context.mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const TestWidget()),
+        MaterialPageRoute(builder: (context) => const EtatFormationsScreen()),
       );
     } else {
       // Message d'erreur si échec (identifiants incorrects ou serveur HS)

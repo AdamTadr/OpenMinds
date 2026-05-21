@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.dart';
 
-enum FormationStatus { termine, enCours, nouveau }
+enum FormationStatus { incomplet, complete }
 
 class StatusBadge extends StatelessWidget {
   final FormationStatus status;
@@ -11,9 +11,8 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (String label, Color bg, Color textColor) = switch (status) {
-      FormationStatus.termine  => ('TERMINÉ',   const Color(0xFFE8F5E9), AppColors.success),
-      FormationStatus.enCours  => ('EN COURS',  AppColors.primaryLight,  AppColors.primary),
-      FormationStatus.nouveau  => ('NOUVEAU',   AppColors.secondaryLight, AppColors.secondary),
+      FormationStatus.complete  => ('COMPLÉTÉ',  const Color(0xFFE8F5E9), AppColors.success),
+      FormationStatus.incomplet => ('INCOMPLET', AppColors.secondaryLight, AppColors.secondary),
     };
 
     return Container(
