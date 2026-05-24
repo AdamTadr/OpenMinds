@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/data/api/auth_service.dart';
 import 'package:open_minds/screens/etat_formations.dart';
+import 'package:open_minds/screens/section_editor.dart';
 import 'package:open_minds/test_widget.dart';
 
 import 'front/login_page.dart';
@@ -33,7 +34,7 @@ class MonApp extends StatelessWidget {
         ),
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home : const LoginPage()
+      home : const SectionEditorPage()
       //home: isConnected ? const EtatFormationsScreen() : const LoginPage(),
     );
   }
