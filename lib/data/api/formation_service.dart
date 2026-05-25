@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:open_minds/data/api/config.dart';
 import 'package:open_minds/data/models/session_form_data.dart';
+import 'package:open_minds/data/models/section_data.dart';
 import 'package:open_minds/data/user.dart';
 
 class FormationService {
@@ -10,6 +11,7 @@ class FormationService {
     required String description,
     required String format,
     required List<SessionFormData> sessions,
+    required List<SectionData> sections,
   }) async {
     final token = await User.getToken();
 
@@ -85,7 +87,30 @@ class FormationService {
             'id_Session': idSession,
           },
         ).timeout(const Duration(seconds: 10));
-        // On ne bloque pas si l'assignation échoue
+      }
+    }
+
+    // ── 5. Créer chaque section ──────────────────────────────────────────────
+    for (final section in sections) {
+      // Mapping du type numérique vers le label textuel attendu par le PHP
+      String typeLabel = 'Texte';
+      if (section.type == 2) typeLabel = 'Vidéo';
+      if (section.type == 3) typeLabel = 'Quiz';
+
+      final sectionRes = await http.post(
+        Uri.parse('${Config.baseUrl}/create_section.php'),
+        body: {
+          'token': token,
+          'title': section.titre,
+          'content': section.content,
+          'type': typeLabel,
+          'id_Course': idFormation.toString(),
+        },
+      ).timeout(const Duration(seconds: 10));
+
+      final sectionData = json.decode(sectionRes.body);
+      if (sectionData['success'] != true) {
+        print("Erreur création section: ${sectionData['message']}");
       }
     }
 

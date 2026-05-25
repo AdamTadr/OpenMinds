@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/data/models/stat_formation_data.dart';
-import 'package:open_minds/data/models/app_overview_stat.dart';
+import 'package:open_minds/color/AppColors.dart';
+import 'package:open_minds/data/controller/StatistiquesController.dart';
 import 'package:open_minds/front/items/card/StatCard.dart';
 import 'package:open_minds/front/items/list/FormationRankItem.dart';
 import 'package:open_minds/front/items/navigation/BottomNav.dart';
 import 'package:open_minds/front/items/card/AppOverviewCard.dart';
 
-class StatistiquesPage extends StatelessWidget {
+class StatistiquesPage extends StatefulWidget {
   const StatistiquesPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final formations = [
-      StatFormationData(title: 'Accueil des bénévoles', count: 950, max: 950),
-      StatFormationData(title: "Le rôle de l'accompagnant", count: 720, max: 950),
-      StatFormationData(title: 'Gestion des conflits', count: 450, max: 950),
-    ];
+  State<StatistiquesPage> createState() => _StatistiquesPageState();
+}
 
+class _StatistiquesPageState extends State<StatistiquesPage> {
+  final StatistiquesController _controller = StatistiquesController();
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5FA),
       appBar: AppBar(
@@ -42,7 +43,6 @@ class StatistiquesPage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // Section VUE D'ENSEMBLE
             const Text(
               "VUE D'ENSEMBLE",
               style: TextStyle(
@@ -54,45 +54,34 @@ class StatistiquesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-            // Row 1: Inscrits + Formations validées
             Row(
-              children: const [
+              children: [
                 Expanded(
                   child: StatCard(
-                    icon: Icons.group_outlined,
-                    iconColor: Color(0xFF3B5BDB),
-                    value: '1 240',
-                    label: 'INSCRITS AU TOTAL',
+                    icon: _controller.overviewStats[0].icon,
+                    iconColor: _controller.overviewStats[0].color,
+                    value: _controller.overviewStats[0].value,
+                    label: _controller.overviewStats[0].label,
                   ),
                 ),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 Expanded(
                   child: StatCard(
-                    icon: Icons.check_circle_outline,
-                    iconColor: Color(0xFF10B981),
-                    value: '850',
-                    valueColor: Color(0xFF10B981),
-                    label: 'FORMATIONS VALIDÉES',
+                    icon: _controller.overviewStats[1].icon,
+                    iconColor: _controller.overviewStats[1].color,
+                    value: _controller.overviewStats[1].value,
+                    valueColor: _controller.overviewStats[1].color,
+                    label: _controller.overviewStats[1].label,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 12),
 
-            // Row 2: Apprentissage en cours
-            AppOverviewCard(
-              stat: AppOverviewStat(
-                label: 'APPRENTISSAGE EN COURS',
-                value: '390',
-                percentage: '~31% du total',
-                icon: Icons.access_time_outlined,
-                color: const Color(0xFFF59E0B),
-              ),
-            ),
+            AppOverviewCard(stat: _controller.apprentissageEnCours),
 
             const SizedBox(height: 24),
 
-            // Section FORMATIONS LES PLUS SUIVIES
             const Text(
               'FORMATIONS LES PLUS SUIVIES',
               style: TextStyle(
@@ -118,14 +107,14 @@ class StatistiquesPage extends StatelessWidget {
                 ],
               ),
               child: Column(
-                children: List.generate(formations.length, (i) {
-                  final f = formations[i];
+                children: List.generate(_controller.formations.length, (i) {
+                  final f = _controller.formations[i];
                   return FormationRankItem(
                     rank: i + 1,
                     title: f.title,
                     count: f.count,
                     max: f.max,
-                    isLast: i == formations.length - 1,
+                    isLast: i == _controller.formations.length - 1,
                   );
                 }),
               ),

@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/test_widget.dart';
 import 'package:open_minds/data/api/login.dart';
 import 'package:open_minds/front/items/common/AppToast.dart';
-
-import '../../screens/etat_formations.dart';
+import '../../front/screens/creer_formation.dart';
 
 class LoginController {
   final TextEditingController emailController = TextEditingController();
@@ -40,7 +38,7 @@ class LoginController {
       if (!context.mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const EtatFormationsScreen()),
+        MaterialPageRoute(builder: (context) => const CreerFormationScreen()),
       );
     } else {
       // Message d'erreur si échec (identifiants incorrects ou serveur HS)

@@ -3,8 +3,8 @@ import 'package:open_minds/data/api/group_api.dart';
 import 'package:open_minds/data/models/group_data.dart';
 import 'package:open_minds/data/user.dart';
 import 'package:open_minds/front/items/common/AppToast.dart';
+import '../../front/screens/etat_formations.dart';
 
-import '../../test_widget.dart';
 
 class JoinGroupController {
   // 1. Récupération des groupes via l'API
@@ -35,7 +35,7 @@ class JoinGroupController {
       // Redirection vers TestWidget
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => const TestWidget()),
+        MaterialPageRoute(builder: (context) => const EtatFormationsScreen()),
         (route) => false, // Supprime tout l'historique de navigation
       );
     } else {

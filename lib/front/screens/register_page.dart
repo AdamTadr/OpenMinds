@@ -7,7 +7,8 @@ import 'package:open_minds/front/items/button/PrimaryButton.dart';
 import 'package:open_minds/front/items/form/DropdownField.dart';
 import 'package:open_minds/front/items/text/Heading.dart';
 
-import '../data/controller/RegisterController.dart';
+import '../../data/controller/RegisterController.dart';
+
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -20,11 +21,11 @@ class _RegisterPageState extends State<RegisterPage> {
   final RegisterController _logic = RegisterController();
 
   final List<String> _accountTypes = [
-    "Compte Utilisateur",
     "Compte Bénévole",
-    "Compte Association"
+    "Compte Formateur",
+    "Compte Administrateur"
   ];
-  String _selectedType = "Compte Utilisateur";
+  String _selectedType = "Compte Bénévole";
 
   @override
   void dispose() {

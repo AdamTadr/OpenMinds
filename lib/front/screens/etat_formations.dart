@@ -1,15 +1,11 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:open_minds/color/AppColors.dart';
-import 'package:open_minds/data/api/config.dart';
-import 'package:open_minds/data/models/formation_participant_data.dart';
-import 'package:open_minds/data/models/session_participant_data.dart';
-import 'package:open_minds/data/user.dart';
+import 'package:open_minds/data/controller/EtatFormationsController.dart';
 import 'package:open_minds/front/items/card/FormationCard.dart';
 import 'package:open_minds/front/items/card/SessionParticipantCard.dart';
 import 'package:open_minds/front/items/navigation/BottomNav.dart';
-import 'package:open_minds/screens/mes_sessions_page.dart';
+
+import 'mes_sessions_page.dart';
 
 class EtatFormationsScreen extends StatefulWidget {
   const EtatFormationsScreen({super.key});
@@ -19,13 +15,8 @@ class EtatFormationsScreen extends StatefulWidget {
 }
 
 class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
+  final EtatFormationsController _controller = EtatFormationsController();
   int _currentNavIndex = 1;
-
-  bool _isLoading = true;
-  String? _errorMessage;
-
-  List<FormationParticipantData> _formations = [];
-  List<SessionParticipantData> _sessions = [];
 
   final List<Map<String, dynamic>> _navItems = [
     {'icon': Icons.menu_book_outlined, 'label': 'Menu'},
@@ -33,54 +24,15 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
     {'icon': Icons.person_outline, 'label': 'Paramètres'},
   ];
 
-  Future<void> _loadData() async {
-    setState(() {
-      _isLoading = true;
-      _errorMessage = null;
-    });
-
-    try {
-      final response = await http.post(
-        Uri.parse("${Config.baseUrl}/get_session_data.php"),
-        body: {'token': User.currentUser!.token},
-      ).timeout(const Duration(seconds: 10));
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        if (data['success'] == true) {
-          setState(() {
-            _formations = (data['formations'] as List)
-                .map((f) => FormationParticipantData.fromJson(f))
-                .toList();
-            _sessions = (data['sessions'] as List)
-                .map((s) => SessionParticipantData.fromJson(s))
-                .toList();
-            _isLoading = false;
-          });
-        } else {
-          setState(() {
-            _errorMessage = data['message'] ?? 'Erreur inconnue.';
-            _isLoading = false;
-          });
-        }
-      } else {
-        setState(() {
-          _errorMessage = 'Erreur serveur (${response.statusCode}).';
-          _isLoading = false;
-        });
-      }
-    } catch (e) {
-      setState(() {
-        _errorMessage = 'Impossible de contacter le serveur.';
-        _isLoading = false;
-      });
-    }
-  }
-
   @override
   void initState() {
     super.initState();
     _loadData();
+  }
+
+  Future<void> _loadData() async {
+    await _controller.loadData();
+    if (mounted) setState(() {});
   }
 
   @override
@@ -103,20 +55,20 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
   }
 
   Widget _buildBody() {
-    if (_isLoading) {
+    if (_controller.isLoading) {
       return const Center(
         child: CircularProgressIndicator(color: AppColors.primary),
       );
     }
 
-    if (_errorMessage != null) {
+    if (_controller.errorMessage != null) {
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.wifi_off, size: 48, color: AppColors.textHint),
             const SizedBox(height: 12),
-            Text(_errorMessage!,
+            Text(_controller.errorMessage!,
                 style: const TextStyle(color: AppColors.textSecondary)),
             const SizedBox(height: 16),
             TextButton(
@@ -153,7 +105,6 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
             ),
             const SizedBox(height: 32),
 
-            // ── Mes Formations ──────────────────────────────────────
             _SectionTitle(
               title: 'Mes Formations',
               onToutVoir: () => Navigator.push(
@@ -164,10 +115,10 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            if (_formations.isEmpty)
+            if (_controller.formations.isEmpty)
               const _EmptyState(message: 'Aucune formation pour le moment.')
             else
-              ..._formations.map(
+              ..._controller.formations.map(
                     (f) => FormationCard(
                   title: f.title,
                   status: f.status,
@@ -177,7 +128,6 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
               ),
             const SizedBox(height: 28),
 
-            // ── Mes Sessions ────────────────────────────────────────
             _SectionTitle(
               title: 'Mes Sessions',
               onToutVoir: () => Navigator.push(
@@ -188,10 +138,10 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            if (_sessions.isEmpty)
+            if (_controller.sessions.isEmpty)
               const _EmptyState(message: 'Aucune session pour le moment.')
             else
-              ..._sessions.map(
+              ..._controller.sessions.map(
                     (s) => SessionParticipantCard(session: s, onTap: () {}),
               ),
           ],

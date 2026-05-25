@@ -7,7 +7,7 @@ import 'package:open_minds/front/items/form/InputField.dart';
 import 'package:open_minds/front/items/text/Heading.dart';
 import 'package:open_minds/front/items/button/PrimaryButton.dart';
 
-import '../data/controller/LoginController.dart';
+import '../../data/controller/LoginController.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {

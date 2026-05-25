@@ -6,7 +6,7 @@ class User {
   final String firstname;
   final String email;
   final String token;
-  int? idGroup; // Ajout de l'ID du groupe
+  int? idGroup;
 
   static User? currentUser;
 
@@ -20,39 +20,37 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json, String token) {
-    print("Construction de l'objet User pour: ${json['email']} avec token: $token");
-    
+    // On essaie de récupérer l'id_group avec les deux casses possibles (id_group ou id_Group)
+    final int? groupVal = json['id_Group'] != null 
+        ? int.tryParse(json['id_Group'].toString()) 
+        : (json['id_group'] != null ? int.tryParse(json['id_group'].toString()) : null);
+
+    print("Construction User - ID: ${json['id']}, Group: $groupVal");
+
     return User(
       id: int.tryParse(json['id'].toString()) ?? 0,
       name: json['nom'] ?? '',
       firstname: json['prenom'] ?? '',
       email: json['email'] ?? '',
       token: token,
-      idGroup: json['id_group'] != null ? int.tryParse(json['id_group'].toString()) : null,
+      idGroup: groupVal,
     );
   }
 
   static Future<void> saveToken(String? token) async {
-    if (token == null || token.isEmpty) {
-      print("Erreur: Tentative de sauvegarde d'un token nul ou vide.");
-      return;
-    }
+    if (token == null || token.isEmpty) return;
     final prefs = await SharedPreferences.getInstance();
-    bool success = await prefs.setString('user_token', token);
-    print("Token sauvegardé dans les prefs: $success");
+    await prefs.setString('user_token', token);
   }
 
   static Future<String?> getToken() async {
     final prefs = await SharedPreferences.getInstance();
-    String? token = prefs.getString('user_token');
-    print("Token lu dans les prefs: ${token != null ? 'TROUVÉ' : 'VIDE'}");
-    return token;
+    return prefs.getString('user_token');
   }
 
   static Future<void> logout() async {
     currentUser = null;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('user_token');
-    print("Utilisateur déconnecté, token supprimé.");
   }
 }

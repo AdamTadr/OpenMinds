@@ -9,9 +9,13 @@ import 'package:open_minds/front/items/button/PrimaryButton.dart';
 import 'package:open_minds/front/items/editor/TexteEditorView.dart';
 import 'package:open_minds/front/items/editor/QuizEditorView.dart';
 import 'package:open_minds/front/items/card/VideoEditorBlock.dart';
+import 'package:open_minds/data/models/section_data.dart';
 
 class SectionEditorPage extends StatefulWidget {
-  const SectionEditorPage({super.key});
+  final SectionData? sectionToEdit;
+  final int? index;
+
+  const SectionEditorPage({super.key, this.sectionToEdit, this.index});
 
   @override
   State<SectionEditorPage> createState() => _SectionEditorPageState();
@@ -19,6 +23,14 @@ class SectionEditorPage extends StatefulWidget {
 
 class _SectionEditorPageState extends State<SectionEditorPage> {
   final SectionEditorController _controller = SectionEditorController();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.sectionToEdit != null) {
+      _controller.loadSection(widget.sectionToEdit!);
+    }
+  }
 
   @override
   void dispose() {
@@ -38,7 +50,7 @@ class _SectionEditorPageState extends State<SectionEditorPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
               child: BackHeader(
-                title: 'Editeur de section',
+                title: widget.sectionToEdit == null ? 'Éditeur de section' : 'Modifier la section',
                 onBack: () => Navigator.of(context).pop(),
               ),
             ),
@@ -84,9 +96,18 @@ class _SectionEditorPageState extends State<SectionEditorPage> {
                     const SizedBox(height: 32),
 
                     primary_button(
-                      text: "Créer la section",
+                      text: widget.sectionToEdit == null ? "Valider la section" : "Mettre à jour",
                       color: AppColors.primary,
-                      onPressed: () => _controller.handleCreateSection(context),
+                      onPressed: () {
+                        SectionData? newSection = _controller.validateAndGetSection(context);
+                        if (newSection != null) {
+                          // On renvoie la section créée ou modifiée ainsi que l'index à l'écran précédent
+                          Navigator.of(context).pop({
+                            'section': newSection,
+                            'index': widget.index,
+                          });
+                        }
+                      },
                     ),
                     const SizedBox(height: 40),
                   ],

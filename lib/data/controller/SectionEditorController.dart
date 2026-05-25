@@ -1,9 +1,8 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'package:open_minds/data/api/config.dart';
 import 'package:open_minds/data/models/editor_content_block.dart';
 import 'package:open_minds/data/models/quiz_editor_models.dart';
+import 'package:open_minds/data/models/section_data.dart';
+import 'package:open_minds/data/utils/section_parser.dart';
 import 'package:open_minds/front/items/common/AppToast.dart';
 
 class SectionEditorController {
@@ -13,7 +12,7 @@ class SectionEditorController {
   int typeSelectionne = 1;
 
   // State pour Texte
-  final List<EditorContentBlock> texteBlocks = [EditorContentBlock(type: 'text')];
+  List<EditorContentBlock> texteBlocks = [EditorContentBlock(type: 'text')];
   
   // State pour Vidéo
   final TextEditingController videoUrlController = TextEditingController();
@@ -21,7 +20,7 @@ class SectionEditorController {
   final TextEditingController videoDescController = TextEditingController();
   
   // State pour Quiz
-  final List<QuizQuestionBlock> quizQuestions = [QuizQuestionBlock()];
+  List<QuizQuestionBlock> quizQuestions = [QuizQuestionBlock()];
 
   void dispose() {
     titreSectionController.dispose();
@@ -30,6 +29,23 @@ class SectionEditorController {
     videoTitleController.dispose();
     videoDescController.dispose();
     for (var q in quizQuestions) q.dispose();
+  }
+
+  /// Pré-remplit le contrôleur avec les données d'une section existante
+  void loadSection(SectionData section) {
+    titreSectionController.text = section.titre;
+    typeSelectionne = section.type;
+
+    if (typeSelectionne == 1) {
+      texteBlocks = SectionParser.parseTexte(section.content);
+    } else if (typeSelectionne == 2) {
+      final videoData = SectionParser.parseVideo(section.content);
+      videoUrlController.text = videoData['url'] ?? '';
+      videoTitleController.text = videoData['title'] ?? '';
+      videoDescController.text = videoData['description'] ?? '';
+    } else if (typeSelectionne == 3) {
+      quizQuestions = SectionParser.parseQuiz(section.content);
+    }
   }
 
   String _serializeTexte() {
@@ -80,54 +96,30 @@ class SectionEditorController {
     return xml.toString();
   }
 
-  Future<void> handleCreateSection(BuildContext context) async {
+  SectionData? validateAndGetSection(BuildContext context) {
     String sectionTitle = titreSectionController.text.trim();
     if (sectionTitle.isEmpty) {
       AppToast.show(context, "Le titre de la section est obligatoire.");
-      return;
+      return null;
     }
 
     String resultXml = "";
-
     if (typeSelectionne == 1) {
       resultXml = _serializeTexte();
     } else if (typeSelectionne == 2) {
       if (videoUrlController.text.isEmpty) {
         AppToast.show(context, "Le lien YouTube est obligatoire.");
-        return;
+        return null;
       }
       resultXml = _serializeVideo();
-    } else if (typeSelectionne == 3) {
+    } else {
       resultXml = _serializeQuiz();
     }
 
-    try {
-      final response = await http.post(
-        Uri.parse("${Config.baseUrl}/create_section.php"),
-        body: {
-          'title': sectionTitle,
-          'content': resultXml,
-          'type': typeSelectionne.toString(),
-        },
-      );
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        if (data['success'] == true) {
-          if (!context.mounted) return;
-          AppToast.show(context, "Section créée avec succès !", color: Colors.green);
-          Navigator.of(context).pop();
-        } else {
-          if (!context.mounted) return;
-          AppToast.show(context, "Erreur: ${data['message']}");
-        }
-      } else {
-        if (!context.mounted) return;
-        AppToast.show(context, "Erreur serveur: ${response.statusCode}");
-      }
-    } catch (e) {
-      if (!context.mounted) return;
-      AppToast.show(context, "Erreur de connexion: $e");
-    }
+    return SectionData(
+      titre: sectionTitle,
+      type: typeSelectionne,
+      content: resultXml,
+    );
   }
 }

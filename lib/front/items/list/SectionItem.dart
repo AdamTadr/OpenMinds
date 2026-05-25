@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.dart';
 import 'package:open_minds/data/models/section_data.dart';
-import 'package:open_minds/data/enums/section_type.dart';
 
 class SectionItem extends StatelessWidget {
   final SectionData section;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
+  
   const SectionItem({
     super.key,
     required this.section,
@@ -16,10 +16,12 @@ class SectionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Mapping des types (1 = Texte, 2 = Vidéo, 3 = Quiz) vers le style visuel
     final (Color tagBg, Color tagColor, IconData tagIcon, String tagLabel) = switch (section.type) {
-      SectionType.video => (const Color(0xFFFFE8DF), const Color(0xFFFF6B35), Icons.play_circle_outline,  'Vidéo'),
-      SectionType.quiz  => (const Color(0xFFE8F5E9), const Color(0xFF34A853), Icons.check_circle_outline, 'Quiz'),
-      SectionType.texte => (AppColors.surface,        AppColors.textSecondary, Icons.subject,              'Texte'),
+      1 => (AppColors.surface, AppColors.textSecondary, Icons.subject, 'Texte'),
+      2 => (const Color(0xFFFFE8DF), const Color(0xFFFF6B35), Icons.play_circle_outline, 'Vidéo'),
+      3 => (const Color(0xFFE8F5E9), const Color(0xFF34A853), Icons.check_circle_outline, 'Quiz'),
+      _ => (AppColors.surface, AppColors.textSecondary, Icons.help_outline, 'Inconnu'),
     };
 
     return Padding(

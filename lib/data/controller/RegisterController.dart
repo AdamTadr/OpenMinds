@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/front/join_group_page.dart';
+import '../../front/screens/join_group_page.dart';
 import '../api/register.dart';
 import '../../front/items/common/AppToast.dart';
 

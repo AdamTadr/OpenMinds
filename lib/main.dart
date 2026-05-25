@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/data/api/auth_service.dart';
-import 'package:open_minds/screens/etat_formations.dart';
-import 'package:open_minds/screens/section_editor.dart';
-import 'package:open_minds/test_widget.dart';
-
-import 'front/login_page.dart';
+import 'package:open_minds/front/screens/creer_formation.dart';
+import 'package:open_minds/front/screens/login_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-
+  // Tentative de reconnexion automatique via le token stocké
   bool isConnected = await AuthService.tryAutoLogin();
 
   runApp(MonApp(isConnected: isConnected));
@@ -34,8 +31,7 @@ class MonApp extends StatelessWidget {
         ),
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home : const SectionEditorPage()
-      //home: isConnected ? const EtatFormationsScreen() : const LoginPage(),
+      home: isConnected ? const CreerFormationScreen() : const LoginPage(),
     );
   }
 }
