@@ -3,7 +3,6 @@ import 'package:open_minds/data/api/session_api.dart';
 import 'package:open_minds/data/models/session_data.dart';
 import 'package:open_minds/front/items/card/SessionCard.dart';
 import 'package:open_minds/front/items/text/SectionHeader.dart';
-import 'package:open_minds/front/items/navigation/BottomNav.dart';
 
 class MesSessionsPage extends StatefulWidget {
   const MesSessionsPage({super.key});
@@ -25,8 +24,10 @@ class _MesSessionsPageState extends State<MesSessionsPage> {
   }
 
   Future<void> _fetchSessions() async {
+    if (!mounted) return;
     setState(() => _isLoading = true);
     final results = await SessionApi.getSessions();
+    if (!mounted) return;
     setState(() {
       _todaySessions = results['today'] ?? [];
       _upcomingSessions = results['upcoming'] ?? [];
@@ -42,6 +43,7 @@ class _MesSessionsPageState extends State<MesSessionsPage> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
+        automaticallyImplyLeading: false,
         title: const Text(
           'Mes Sessions',
           style: TextStyle(
@@ -127,14 +129,6 @@ class _MesSessionsPageState extends State<MesSessionsPage> {
                 ),
               ),
             ),
-      bottomNavigationBar: BottomNav(
-        currentIndex: 3,
-        items: const [
-          {'icon': Icons.home_outlined, 'label': 'Accueil'},
-          {'icon': Icons.book_outlined, 'label': 'Formations'},
-          {'icon': Icons.person_outline, 'label': 'Paramètres'},
-        ],
-      ),
     );
   }
 }

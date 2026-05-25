@@ -1,6 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:open_minds/data/api/formateur_service.dart';
 import 'package:open_minds/data/api/formation_service.dart';
+import 'package:open_minds/data/api/photo_gestion.dart';
 import 'package:open_minds/data/models/formateur_data.dart';
 import 'package:open_minds/data/models/section_data.dart';
 import 'package:open_minds/data/models/session_form_data.dart';
@@ -11,6 +13,11 @@ class CreerFormationController {
   final TextEditingController titreController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
   String format = 'Hybride (En ligne + Présentiel)';
+
+  // --- IMAGE DE LA FORMATION ---
+  File? selectedImage;
+  String? imageName;
+  String? imageHash;
 
   // --- LISTES DE DONNÉES ---
   final List<SessionFormData> sessions = [SessionFormData()];
@@ -25,6 +32,17 @@ class CreerFormationController {
   void dispose() {
     titreController.dispose();
     descriptionController.dispose();
+  }
+
+  // --- LOGIQUE PHOTO ---
+  Future<void> choisirImage(VoidCallback onUpdate) async {
+    final res = await PhotoGestion.pickImage();
+    if (res != null) {
+      selectedImage = res['file'];
+      imageName = res['name'];
+      imageHash = res['hash'];
+      onUpdate();
+    }
   }
 
   // --- LOGIQUE FORMATEURS ---
@@ -107,7 +125,7 @@ class CreerFormationController {
     onUpdate();
     
     try {
-      // On envoie tout au service API
+      // 1. Créer la formation et ses sessions
       final idFormation = await FormationService.creerFormationComplete(
         titre: titre,
         description: descriptionController.text.trim(),
@@ -116,9 +134,22 @@ class CreerFormationController {
         sections: sections,
       );
 
+      // 2. Si une image a été sélectionnée, on l'upload maintenant qu'on a l'ID de la formation
+      if (selectedImage != null && imageName != null && imageHash != null) {
+        bool uploadSuccess = await PhotoGestion.uploadImage(
+          file: selectedImage!,
+          name: imageName!,
+          hash: imageHash!,
+          idCourse: idFormation,
+        );
+        if (!uploadSuccess) {
+          if (context.mounted) AppToast.show(context, "Formation créée mais échec de l'upload de l'image.");
+        }
+      }
+
       if (context.mounted) {
-        AppToast.show(context, 'Formation créée avec succès ! ID: $idFormation', color: Colors.green);
-        Navigator.of(context).pop(); // Retour après succès
+        AppToast.show(context, 'Formation créée avec succès !', color: Colors.green);
+        Navigator.of(context).pop();
       }
     } catch (e) {
       if (context.mounted) {

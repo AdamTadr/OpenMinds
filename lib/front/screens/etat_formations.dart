@@ -3,9 +3,6 @@ import 'package:open_minds/color/AppColors.dart';
 import 'package:open_minds/data/controller/EtatFormationsController.dart';
 import 'package:open_minds/front/items/card/FormationCard.dart';
 import 'package:open_minds/front/items/card/SessionParticipantCard.dart';
-import 'package:open_minds/front/items/navigation/BottomNav.dart';
-
-import 'mes_sessions_page.dart';
 
 class EtatFormationsScreen extends StatefulWidget {
   const EtatFormationsScreen({super.key});
@@ -16,13 +13,6 @@ class EtatFormationsScreen extends StatefulWidget {
 
 class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
   final EtatFormationsController _controller = EtatFormationsController();
-  int _currentNavIndex = 1;
-
-  final List<Map<String, dynamic>> _navItems = [
-    {'icon': Icons.menu_book_outlined, 'label': 'Menu'},
-    {'icon': Icons.check_box_outlined, 'label': 'Formations'},
-    {'icon': Icons.person_outline, 'label': 'Paramètres'},
-  ];
 
   @override
   void initState() {
@@ -37,28 +27,18 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Plus de Scaffold ou de BottomNav ici, on est dans une vue du Shell
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(child: _buildBody()),
-            BottomNav(
-              currentIndex: _currentNavIndex,
-              items: _navItems,
-              onTap: (i) => setState(() => _currentNavIndex = i),
-            ),
-          ],
-        ),
+        child: _buildBody(),
       ),
     );
   }
 
   Widget _buildBody() {
     if (_controller.isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.primary),
-      );
+      return const Center(child: CircularProgressIndicator(color: AppColors.primary));
     }
 
     if (_controller.errorMessage != null) {
@@ -68,21 +48,14 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
           children: [
             const Icon(Icons.wifi_off, size: 48, color: AppColors.textHint),
             const SizedBox(height: 12),
-            Text(_controller.errorMessage!,
-                style: const TextStyle(color: AppColors.textSecondary)),
-            const SizedBox(height: 16),
-            TextButton(
-              onPressed: _loadData,
-              child: const Text('Réessayer',
-                  style: TextStyle(color: AppColors.primary)),
-            ),
+            Text(_controller.errorMessage!, style: const TextStyle(color: AppColors.textSecondary)),
+            TextButton(onPressed: _loadData, child: const Text('Réessayer')),
           ],
         ),
       );
     }
 
     return RefreshIndicator(
-      color: AppColors.primary,
       onRefresh: _loadData,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -90,60 +63,15 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Où en êtes-vous ?',
-              style: TextStyle(
-                color: AppColors.primary,
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              "Reprenez votre apprentissage là où vous l'avez laisser.",
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
-            ),
+            const Text('Où en êtes-vous ?', style: TextStyle(color: AppColors.primary, fontSize: 26, fontWeight: FontWeight.bold)),
             const SizedBox(height: 32),
-
-            _SectionTitle(
-              title: 'Mes Formations',
-              onToutVoir: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const MesSessionsPage(),
-                ),
-              ),
-            ),
+            _SectionTitle(title: 'Mes Formations'),
             const SizedBox(height: 12),
-            if (_controller.formations.isEmpty)
-              const _EmptyState(message: 'Aucune formation pour le moment.')
-            else
-              ..._controller.formations.map(
-                    (f) => FormationCard(
-                  title: f.title,
-                  status: f.status,
-                  duration: '',
-                  onTap: () {},
-                ),
-              ),
+            ..._controller.formations.map((f) => FormationCard(title: f.title, status: f.status, duration: '', onTap: () {})),
             const SizedBox(height: 28),
-
-            _SectionTitle(
-              title: 'Mes Sessions',
-              onToutVoir: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const MesSessionsPage(),
-                ),
-              ),
-            ),
+            _SectionTitle(title: 'Mes Sessions'),
             const SizedBox(height: 12),
-            if (_controller.sessions.isEmpty)
-              const _EmptyState(message: 'Aucune session pour le moment.')
-            else
-              ..._controller.sessions.map(
-                    (s) => SessionParticipantCard(session: s, onTap: () {}),
-              ),
+            ..._controller.sessions.map((s) => SessionParticipantCard(session: s, onTap: () {})),
           ],
         ),
       ),
@@ -153,52 +81,7 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
 
 class _SectionTitle extends StatelessWidget {
   final String title;
-  final VoidCallback onToutVoir;
-
-  const _SectionTitle({required this.title, required this.onToutVoir});
-
+  const _SectionTitle({required this.title});
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        GestureDetector(
-          onTap: onToutVoir,
-          child: const Text(
-            'Tout voir',
-            style: TextStyle(
-              color: AppColors.secondary,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _EmptyState extends StatelessWidget {
-  final String message;
-
-  const _EmptyState({required this.message});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Text(
-        message,
-        style: const TextStyle(color: AppColors.textHint, fontSize: 13),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Text(title, style: const TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.bold));
 }

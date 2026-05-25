@@ -56,10 +56,8 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
       final idx = result['index'] as int?;
 
       if (idx != null) {
-        // Mode modification
         _controller.updateSection(idx, newSection, _refresh);
       } else {
-        // Mode création
         _controller.ajouterSection(newSection, _refresh);
       }
     }
@@ -86,6 +84,7 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // --- SECTION : INFORMATIONS GÉNÉRALES ---
                     const SectionHeader(label: 'INFORMATIONS GÉNÉRALES', color: AppColors.primary),
                     const SizedBox(height: 12),
                     InfoGeneralesFormCard(
@@ -97,8 +96,50 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
                         _refresh();
                       },
                     ),
+                    const SizedBox(height: 12),
+                    
+                    // --- AJOUT IMAGE ---
+                    if (_controller.selectedImage != null)
+                      Stack(
+                        children: [
+                          Container(
+                            height: 180,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              image: DecorationImage(
+                                image: FileImage(_controller.selectedImage!),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 8,
+                            right: 8,
+                            child: GestureDetector(
+                              onTap: () => setState(() {
+                                _controller.selectedImage = null;
+                                _controller.imageName = null;
+                                _controller.imageHash = null;
+                              }),
+                              child: Container(
+                                padding: const EdgeInsets.all(4),
+                                decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                                child: const Icon(Icons.close, color: Colors.red, size: 20),
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    else
+                      DashedButton(
+                        label: "+ Ajouter une image de couverture",
+                        onTap: () => _controller.choisirImage(_refresh),
+                      ),
+                    
                     const SizedBox(height: 24),
 
+                    // --- SECTION : PROGRAMMATION DES SESSIONS ---
                     const SectionHeader(label: 'PROGRAMMATION DES SESSIONS', color: AppColors.primary),
                     const SizedBox(height: 12),
                     SessionsFormList(
@@ -112,6 +153,7 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
                     ),
                     const SizedBox(height: 24),
 
+                    // --- SECTION : STRUCTURE DE LA FORMATION ---
                     const SectionHeader(label: 'STRUCTURE DE LA FORMATION', color: AppColors.primary),
                     const SizedBox(height: 12),
                     StructureFormCard(

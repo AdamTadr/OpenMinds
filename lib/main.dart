@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/data/api/auth_service.dart';
-import 'package:open_minds/front/screens/creer_formation.dart';
+import 'package:open_minds/front/screens/main_navigation_shell.dart';
 import 'package:open_minds/front/screens/login_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Tentative de reconnexion automatique via le token stocké
   bool isConnected = await AuthService.tryAutoLogin();
 
   runApp(MonApp(isConnected: isConnected));
@@ -31,7 +30,8 @@ class MonApp extends StatelessWidget {
         ),
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: isConnected ? const CreerFormationScreen() : const LoginPage(),
+      // L'app démarre sur le shell si connecté
+      home: isConnected ? const MainNavigationShell() : const LoginPage(),
     );
   }
 }

@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:open_minds/color/AppColors.dart';
 import 'package:open_minds/data/controller/StatistiquesController.dart';
 import 'package:open_minds/front/items/card/StatCard.dart';
 import 'package:open_minds/front/items/list/FormationRankItem.dart';
-import 'package:open_minds/front/items/navigation/BottomNav.dart';
 import 'package:open_minds/front/items/card/AppOverviewCard.dart';
 
 class StatistiquesPage extends StatefulWidget {
@@ -23,6 +21,7 @@ class _StatistiquesPageState extends State<StatistiquesPage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFF5F5FA),
         elevation: 0,
+        automaticallyImplyLeading: false, // Pas de bouton retour dans le menu principal
         title: const Text(
           'Statistiques',
           style: TextStyle(
@@ -119,20 +118,9 @@ class _StatistiquesPageState extends State<StatistiquesPage> {
                 }),
               ),
             ),
-
-            const SizedBox(height: 80),
+            const SizedBox(height: 40),
           ],
         ),
-      ),
-      bottomNavigationBar: BottomNav(
-        currentIndex: 1,
-        items: const [
-          {'icon': Icons.home_outlined, 'label': 'Accueil'},
-          {'icon': Icons.bar_chart_outlined, 'label': 'Stats'},
-          {'icon': Icons.book_outlined, 'label': 'Cours'},
-          {'icon': Icons.group_outlined, 'label': 'Sessions'},
-          {'icon': Icons.person_outline, 'label': 'Profil'},
-        ],
       ),
     );
   }

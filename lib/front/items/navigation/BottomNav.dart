@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:open_minds/data/models/nav_item_data.dart';
+import 'package:open_minds/color/AppColors.dart';
 
 class BottomNav extends StatelessWidget {
   final int currentIndex;
-  final List<Map<String, dynamic>> items;
-  final ValueChanged<int>? onTap;
+  final List<NavItemData> items;
+  final ValueChanged<int> onTap;
 
   const BottomNav({
     super.key,
     required this.currentIndex,
     required this.items,
-    this.onTap,
+    required this.onTap,
   });
 
   @override
@@ -33,27 +35,27 @@ class BottomNav extends StatelessWidget {
             children: List.generate(items.length, (i) {
               final selected = i == currentIndex;
               return GestureDetector(
-                onTap: () => onTap?.call(i),
+                onTap: () => onTap(i),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      items[i]['icon'] as IconData,
+                      items[i].icon,
                       color: selected
-                          ? const Color(0xFF3B5BDB)
-                          : const Color(0xFF9CA3AF),
-                      size: 22,
+                          ? AppColors.primary
+                          : AppColors.textHint,
+                      size: 24,
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      items[i]['label'] as String,
+                      items[i].label,
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 11,
                         color: selected
-                            ? const Color(0xFF3B5BDB)
-                            : const Color(0xFF9CA3AF),
+                            ? AppColors.primary
+                            : AppColors.textHint,
                         fontWeight:
-                        selected ? FontWeight.w600 : FontWeight.normal,
+                            selected ? FontWeight.w600 : FontWeight.normal,
                       ),
                     ),
                   ],
