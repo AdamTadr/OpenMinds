@@ -10,6 +10,7 @@ import 'package:open_minds/front/items/card/FormationCard.dart';
 import 'package:open_minds/front/items/card/SessionParticipantCard.dart';
 import 'package:open_minds/front/items/navigation/BottomNav.dart';
 import 'package:open_minds/screens/mes_sessions_page.dart';
+import 'package:open_minds/screens/statistiques_page.dart';
 
 class EtatFormationsScreen extends StatefulWidget {
   const EtatFormationsScreen({super.key});
@@ -42,7 +43,7 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
     try {
       final response = await http.post(
         Uri.parse("${Config.baseUrl}/get_session_data.php"),
-        body: {'token': User.currentUser!.token},
+        body: {'token': User.currentUser?.token ?? ""},
       ).timeout(const Duration(seconds: 10));
 
       if (response.statusCode == 200) {
@@ -138,13 +139,25 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Où en êtes-vous ?',
-              style: TextStyle(
-                color: AppColors.primary,
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Où en êtes-vous ?',
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.bar_chart, color: AppColors.primary, size: 28),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const StatistiquesPage()),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 6),
             const Text(
@@ -153,7 +166,6 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
             ),
             const SizedBox(height: 32),
 
-            // ── Mes Formations ──────────────────────────────────────
             _SectionTitle(
               title: 'Mes Formations',
               onToutVoir: () => Navigator.push(
@@ -177,7 +189,6 @@ class _EtatFormationsScreenState extends State<EtatFormationsScreen> {
               ),
             const SizedBox(height: 28),
 
-            // ── Mes Sessions ────────────────────────────────────────
             _SectionTitle(
               title: 'Mes Sessions',
               onToutVoir: () => Navigator.push(
