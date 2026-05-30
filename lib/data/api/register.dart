@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:open_minds/data/api/config.dart';
-import 'package:open_minds/data/user.dart';
+import 'package:open_minds/data/models/user.dart';
 
 class RegisterApi {
   static const String _url = "${Config.baseUrl}/register.php";

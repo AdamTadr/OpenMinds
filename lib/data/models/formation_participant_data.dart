@@ -1,4 +1,4 @@
-import 'package:open_minds/front/items/badge/StatusBadge.dart';
+import 'package:open_minds/data/models/formation_status.dart';
 
 class FormationParticipantData {
   final int id;
@@ -9,7 +9,7 @@ class FormationParticipantData {
   final bool validated;
 
   FormationStatus get status =>
-      validated ? FormationStatus.complete : FormationStatus.incomplet;
+      validated ? FormationStatus.termine : FormationStatus.en_cours;
 
   const FormationParticipantData({
     required this.id,

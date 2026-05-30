@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/data/models/participant_data.dart';
+import 'package:open_minds/front/items/common/avatar.dart';
 
 class ParticipantTile extends StatelessWidget {
   final ParticipantData participant;
@@ -37,7 +38,8 @@ class ParticipantTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initials = participant.name.split(' ').map((e) => e.isNotEmpty ? e[0] : '').take(2).join();
+    final initials = participant.name.split(' ').map((e) => e.isNotEmpty ? e[0] : '').take(2).join().toUpperCase();
+    
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -54,17 +56,11 @@ class ParticipantTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 20,
-            backgroundColor: const Color(0xFF3B5BDB).withOpacity(0.12),
-            child: Text(
-              initials,
-              style: const TextStyle(
-                color: Color(0xFF3B5BDB),
-                fontWeight: FontWeight.w700,
-                fontSize: 13,
-              ),
-            ),
+          Avatar(
+            initiales: initials,
+            couleur: const Color(0xFF3B5BDB).withOpacity(0.12),
+            picturePath: participant.picturePath,
+            size: 40,
           ),
           const SizedBox(width: 12),
           Expanded(

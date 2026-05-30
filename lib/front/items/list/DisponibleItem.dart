@@ -12,7 +12,11 @@ class DisponibleItem extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
     child: Row(children: [
-      Avatar(initiales: formateur.initiales, couleur: formateur.couleur),
+      Avatar(
+        initiales: formateur.initiales, 
+        couleur: formateur.couleur,
+        picturePath: formateur.picturePath,
+      ),
       const SizedBox(width: 10),
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

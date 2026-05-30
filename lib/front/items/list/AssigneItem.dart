@@ -14,7 +14,11 @@ class AssigneItem extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(color: AppColors.primaryPale, borderRadius: BorderRadius.circular(10)),
     child: Row(children: [
-      Avatar(initiales: formateur.initiales, couleur: formateur.couleur),
+      Avatar(
+        initiales: formateur.initiales, 
+        couleur: formateur.couleur,
+        picturePath: formateur.picturePath,
+      ),
       const SizedBox(width: 10),
       Expanded(
         child: Text(formateur.nom, style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.textPrimary, fontSize: 14)),

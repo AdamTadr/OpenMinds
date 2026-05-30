@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/data/api/login.dart';
+import 'package:open_minds/data/models/user.dart';
 import 'package:open_minds/front/items/common/AppToast.dart';
-import '../../front/screens/creer_formation.dart';
+import 'package:open_minds/front/screens/main_navigation_shell.dart';
 
 class LoginController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
-  // On libère la mémoire
+  // Libération des ressources
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
@@ -29,21 +30,31 @@ class LoginController {
       return;
     }
 
+    print("--------------------------------------------------");
+    print("📡 [LOGIN] Tentative de connexion pour : $email");
+
     // 2. Appel à l'API
     LoginApi api = LoginApi();
     bool success = await api.login(email, password);
 
     if (success) {
-      // Redirection si succès
+      print("✅ [LOGIN] Connexion réussie !");
+      print("👤 Utilisateur : ${User.currentUser?.fullName}");
+      print("👥 Groupe ID : ${User.currentUser?.idGroup}");
+      print("🔑 Token : ${User.currentUser?.token}");
+
+      // Redirection vers le shell de navigation
       if (!context.mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const CreerFormationScreen()),
+        MaterialPageRoute(builder: (context) => const MainNavigationShell()),
       );
     } else {
+      print("❌ [LOGIN] Échec de la connexion.");
       // Message d'erreur si échec (identifiants incorrects ou serveur HS)
       if (!context.mounted) return;
       AppToast.show(context, "Email ou mot de passe incorrect.");
     }
+    print("--------------------------------------------------");
   }
 }

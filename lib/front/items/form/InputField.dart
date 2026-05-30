@@ -1,31 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.dart';
 
-class InputField extends StatelessWidget {
+/// Champ de saisie générique avec gestion optionnelle du mot de passe.
+class InputField extends StatefulWidget {
   final TextEditingController? controller;
   final String hint;
   final int maxLines;
-  final bool isPassword; // Nouveau paramètre
+  final bool isPassword;
+  final TextInputType keyboardType;
+  final TextInputAction? textInputAction;
 
   const InputField({
     super.key,
     this.controller,
     this.hint = '',
     this.maxLines = 1,
-    this.isPassword = false, // Par défaut à false pour les champs classiques
+    this.isPassword = false,
+    this.keyboardType = TextInputType.text,
+    this.textInputAction,
   });
+
+  @override
+  State<InputField> createState() => _InputFieldState();
+}
+
+class _InputFieldState extends State<InputField> {
+  bool _obscureText = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _obscureText = widget.isPassword;
+  }
 
   @override
   Widget build(BuildContext context) {
     return TextField(
-      controller: controller,
-      // Si c'est un mot de passe, on force maxLines à 1 pour éviter les erreurs Flutter
-      maxLines: isPassword ? 1 : maxLines,
-      // Cache le texte si isPassword est vrai
-      obscureText: isPassword,
+      controller: widget.controller,
+      maxLines: widget.isPassword ? 1 : widget.maxLines,
+      obscureText: _obscureText,
+      keyboardType: widget.keyboardType,
+      textInputAction: widget.textInputAction,
       style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
       decoration: InputDecoration(
-        hintText: hint,
+        hintText: widget.hint,
         hintStyle: const TextStyle(color: AppColors.textHint, fontSize: 14),
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         enabledBorder: OutlineInputBorder(
@@ -38,6 +56,16 @@ class InputField extends StatelessWidget {
         ),
         filled: true,
         fillColor: AppColors.white,
+        suffixIcon: widget.isPassword
+            ? IconButton(
+                icon: Icon(
+                  _obscureText ? Icons.visibility_off : Icons.visibility,
+                  color: AppColors.textHint,
+                  size: 20,
+                ),
+                onPressed: () => setState(() => _obscureText = !_obscureText),
+              )
+            : null,
       ),
     );
   }

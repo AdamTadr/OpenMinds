@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:open_minds/color/AppColors.dart';
 import 'package:open_minds/data/controller/CreerFormationController.dart';
 import 'package:open_minds/data/models/section_data.dart';
+import 'package:open_minds/data/models/catalogue_formation_data.dart';
+import 'package:open_minds/data/api/config.dart';
 import 'package:open_minds/front/items/button/DashedButton.dart';
 import 'package:open_minds/front/items/button/PrimaryButton.dart';
 import 'package:open_minds/front/items/card/InfoGeneralesFormCard.dart';
@@ -10,9 +12,12 @@ import 'package:open_minds/front/items/list/SessionsFormList.dart';
 import 'package:open_minds/front/items/text/SectionHeader.dart';
 import 'package:open_minds/front/items/navigation/BackHeader.dart';
 import 'package:open_minds/front/screens/section_editor.dart';
+import 'package:open_minds/front/screens/main_navigation_shell.dart';
 
 class CreerFormationScreen extends StatefulWidget {
-  const CreerFormationScreen({super.key});
+  final CatalogueFormationData? formationToEdit;
+
+  const CreerFormationScreen({super.key, this.formationToEdit});
 
   @override
   State<CreerFormationScreen> createState() => _CreerFormationScreenState();
@@ -27,6 +32,10 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
     _controller.loadFormateurs(() {
       if (mounted) setState(() {});
     });
+
+    if (widget.formationToEdit != null) {
+      _controller.initForEdit(widget.formationToEdit!, _refresh);
+    }
   }
 
   @override
@@ -39,7 +48,6 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
     if (mounted) setState(() {});
   }
 
-  /// Ouvre l'éditeur de section pour création ou modification
   Future<void> _ouvrirEditeurSection({SectionData? section, int? index}) async {
     final result = await Navigator.push<dynamic>(
       context,
@@ -65,6 +73,8 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isEditing = widget.formationToEdit != null;
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -72,19 +82,40 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
-              child: BackHeader(
-                title: 'Créer une formation',
-                onBack: () => Navigator.of(context).maybePop(),
-              ),
+              child: isEditing 
+                ? BackHeader(
+                    title: "Modifier la formation",
+                    onBack: () => Navigator.pop(context),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Créer une formation',
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      // Redirection vers l'onglet MODIFIER (index 4)
+                      IconButton(
+                        onPressed: () => MainNavigationShell.of(context)?.setTab(4),
+                        icon: const Icon(Icons.edit_note, color: AppColors.primary, size: 30),
+                        tooltip: "Modifier une formation existante",
+                      ),
+                    ],
+                  ),
             ),
             
             Expanded(
-              child: SingleChildScrollView(
+              child: _controller.loadingData 
+                ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+                : SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // --- SECTION : INFORMATIONS GÉNÉRALES ---
                     const SectionHeader(label: 'INFORMATIONS GÉNÉRALES', color: AppColors.primary),
                     const SizedBox(height: 12),
                     InfoGeneralesFormCard(
@@ -98,39 +129,10 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
                     ),
                     const SizedBox(height: 12),
                     
-                    // --- AJOUT IMAGE ---
                     if (_controller.selectedImage != null)
-                      Stack(
-                        children: [
-                          Container(
-                            height: 180,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              image: DecorationImage(
-                                image: FileImage(_controller.selectedImage!),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            top: 8,
-                            right: 8,
-                            child: GestureDetector(
-                              onTap: () => setState(() {
-                                _controller.selectedImage = null;
-                                _controller.imageName = null;
-                                _controller.imageHash = null;
-                              }),
-                              child: Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                                child: const Icon(Icons.close, color: Colors.red, size: 20),
-                              ),
-                            ),
-                          ),
-                        ],
-                      )
+                      _buildImagePreview(FileImage(_controller.selectedImage!))
+                    else if (_controller.existingImageUrl != null)
+                      _buildImagePreview(NetworkImage("${Config.baseUrl}/${_controller.existingImageUrl!}"))
                     else
                       DashedButton(
                         label: "+ Ajouter une image de couverture",
@@ -139,7 +141,6 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
                     
                     const SizedBox(height: 24),
 
-                    // --- SECTION : PROGRAMMATION DES SESSIONS ---
                     const SectionHeader(label: 'PROGRAMMATION DES SESSIONS', color: AppColors.primary),
                     const SizedBox(height: 12),
                     SessionsFormList(
@@ -153,7 +154,6 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
                     ),
                     const SizedBox(height: 24),
 
-                    // --- SECTION : STRUCTURE DE LA FORMATION ---
                     const SectionHeader(label: 'STRUCTURE DE LA FORMATION', color: AppColors.primary),
                     const SizedBox(height: 12),
                     StructureFormCard(
@@ -175,7 +175,7 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
                     const SizedBox(height: 32),
 
                     primary_button(
-                      text: 'Sauvegarder la formation',
+                      text: isEditing ? 'Mettre à jour la formation' : 'Sauvegarder la formation',
                       color: AppColors.primary,
                       isLoading: _controller.saving,
                       onPressed: () => _controller.sauvegarder(context, _refresh),
@@ -187,6 +187,41 @@ class _CreerFormationScreenState extends State<CreerFormationScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildImagePreview(ImageProvider image) {
+    return Stack(
+      children: [
+        Container(
+          height: 180,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            image: DecorationImage(
+              image: image,
+              fit: BoxFit.cover,
+            ),
+          ),
+        ),
+        Positioned(
+          top: 8,
+          right: 8,
+          child: GestureDetector(
+            onTap: () => setState(() {
+              _controller.selectedImage = null;
+              _controller.imageName = null;
+              _controller.imageHash = null;
+              _controller.existingImageUrl = null;
+            }),
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+              child: const Icon(Icons.close, color: Colors.red, size: 20),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

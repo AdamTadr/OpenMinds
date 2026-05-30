@@ -3,7 +3,8 @@ import 'package:open_minds/data/models/formateur_data.dart';
 /// Modèle local utilisé uniquement dans le formulaire (avant envoi à l'API).
 /// Correspond à la table Session de la BD.
 class SessionFormData {
-  DateTime date;
+  DateTime beginingDate;
+  DateTime endDate;
   String startTime;
   String endTime;
   bool isOnline;
@@ -12,14 +13,16 @@ class SessionFormData {
   List<FormateurData> formateursAssignes;
 
   SessionFormData({
-    DateTime? date,
+    DateTime? beginingDate,
+    DateTime? endDate,
     this.startTime = '09:00',
     this.endTime = '12:00',
     this.isOnline = false,
     this.place = '',
     this.maxPlaces = 20,
     List<FormateurData>? formateursAssignes,
-  })  : date = date ?? DateTime.now(),
+  })  : beginingDate = beginingDate ?? DateTime.now(),
+        endDate = endDate ?? DateTime.now(),
         formateursAssignes = formateursAssignes ?? [];
 
   /// Génère un ID de session au format "COURSE_{idCourse}_SESSION_{index}"
@@ -29,9 +32,9 @@ class SessionFormData {
   Map<String, dynamic> toJson(int idCourse, int index) => {
     'id': generateId(idCourse, index),
     'beginingDate':
-    '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
+    '${beginingDate.year}-${beginingDate.month.toString().padLeft(2, '0')}-${beginingDate.day.toString().padLeft(2, '0')}',
     'endDate':
-    '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
+    '${endDate.year}-${endDate.month.toString().padLeft(2, '0')}-${endDate.day.toString().padLeft(2, '0')}',
     'startTime': '$startTime:00',
     'endTime': '$endTime:00',
     'place': place,

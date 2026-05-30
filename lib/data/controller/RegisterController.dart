@@ -37,7 +37,10 @@ class RegisterController {
       return;
     }
 
-    String typeId = (accountType == "Compte Utilisateur") ? "1" : (accountType == "Compte Bénévole" ? "2" : "3");
+    // 1 - Bénévole, 2 - Formateur, 3 - Admin
+    String typeId = (accountType == "Compte Bénévole") 
+        ? "1" 
+        : (accountType == "Compte Formateur" ? "2" : "3");
 
     RegisterApi api = RegisterApi();
     bool success = await api.register(nom, prenom, city, email, password, typeId);

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'config.dart';
-import '../user.dart';
+import '../models/user.dart';
 
 class LoginApi {
   static const String _url = "${Config.baseUrl}/login.php";

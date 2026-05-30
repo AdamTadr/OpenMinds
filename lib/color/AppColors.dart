@@ -7,6 +7,17 @@ class AppColors {
   static const primaryLight= Color(0xFFD6E8FF);
   static const primaryPale = Color(0xFFE8F1FF);
 
+  // Couleurs spécifiques Session (du design)
+  static const sessionBlue     = Color(0xFF5D99C6);
+  static const sessionDarkBlue = Color(0xFF1A3B5D);
+  static const sessionBeige    = Color(0xFFF9F7F5);
+  static const sessionYellow   = Color(0xFFFEF3C7);
+  static const sessionBrown    = Color(0xFF92400E);
+  static const sessionSelected = Color(0xFF3B5BDB);
+  static const sessionGrey     = Color(0xFF4B5563);
+  static const sessionLightGrey = Color(0xFFF3F4F6);
+  static const sessionIconDark = Color(0xFF1F2937);
+
   // Orange
   static const secondary     = Color(0xFFFF6B35);
   static const secondaryDark = Color(0xFFE55A25);

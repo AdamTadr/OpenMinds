@@ -42,15 +42,32 @@ class SessionFormCard extends StatefulWidget {
 }
 
 class _SessionFormCardState extends State<SessionFormCard> {
-  Future<void> _pickDate() async {
+  Future<void> _pickDate(bool isStart) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    
+    final currentDate = isStart ? widget.session.beginingDate : widget.session.endDate;
+    // Sécurité pour éviter l'erreur d'assertion si la date est déjà passée
+    final firstDate = currentDate.isBefore(today) ? currentDate : today;
+
     final picked = await showDatePicker(
       context: context,
-      initialDate: widget.session.date,
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 365 * 3)),
+      initialDate: currentDate,
+      firstDate: firstDate,
+      lastDate: today.add(const Duration(days: 365 * 3)),
     );
     if (picked != null) {
-      setState(() => widget.session.date = picked);
+      setState(() {
+        if (isStart) {
+          widget.session.beginingDate = picked;
+          // Assurer que la fin n'est pas avant le début
+          if (widget.session.endDate.isBefore(picked)) {
+            widget.session.endDate = picked;
+          }
+        } else {
+          widget.session.endDate = picked;
+        }
+      });
       widget.onChanged();
     }
   }
@@ -132,14 +149,39 @@ class _SessionFormCardState extends State<SessionFormCard> {
           ]),
           const SizedBox(height: 12),
 
-          const UpperLabel('DATE'),
-          const SizedBox(height: 6),
-          GestureDetector(
-            onTap: _pickDate,
-            child: DateTimeBox(
-                value: _formatDate(session.date),
-                icon: Icons.calendar_today_outlined),
-          ),
+          Row(children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const UpperLabel('DATE DÉBUT'),
+                  const SizedBox(height: 6),
+                  GestureDetector(
+                    onTap: () => _pickDate(true),
+                    child: DateTimeBox(
+                        value: _formatDate(session.beginingDate),
+                        icon: Icons.calendar_today_outlined),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const UpperLabel('DATE FIN'),
+                  const SizedBox(height: 6),
+                  GestureDetector(
+                    onTap: () => _pickDate(false),
+                    child: DateTimeBox(
+                        value: _formatDate(session.endDate),
+                        icon: Icons.calendar_today_outlined),
+                  ),
+                ],
+              ),
+            ),
+          ]),
           const SizedBox(height: 12),
 
           Row(children: [

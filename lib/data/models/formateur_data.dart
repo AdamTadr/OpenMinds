@@ -6,7 +6,8 @@ class FormateurData {
   final String nom;
   final String expertise;
   final Color couleur;
-  final int? idGroup; // Nouveau paramètre pour l'ID du groupe
+  final int? idGroup;
+  final String? picturePath;
 
   const FormateurData({
     this.id,
@@ -15,6 +16,7 @@ class FormateurData {
     this.expertise = '',
     required this.couleur,
     this.idGroup,
+    this.picturePath,
   });
 
   factory FormateurData.fromJson(Map<String, dynamic> json) {
@@ -23,7 +25,6 @@ class FormateurData {
     final initiales = '${firstname.isNotEmpty ? firstname[0] : ''}${name.isNotEmpty ? name[0] : ''}'.toUpperCase();
 
     final int? idVal = json['id'] != null ? int.tryParse(json['id'].toString()) : null;
-    // On récupère id_group depuis le JSON (nommé id_Group ou id_group selon votre DB)
     final int? groupVal = json['id_Group'] != null 
         ? int.tryParse(json['id_Group'].toString()) 
         : (json['id_group'] != null ? int.tryParse(json['id_group'].toString()) : null);
@@ -45,6 +46,7 @@ class FormateurData {
       expertise: json['city'] as String? ?? 'Expertise Générale',
       couleur: colors[colorIndex],
       idGroup: groupVal,
+      picturePath: json['picturePath'] as String?,
     );
   }
 }

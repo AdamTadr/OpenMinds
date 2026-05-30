@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 class SearchField extends StatelessWidget {
+  final TextEditingController? controller;
   final String hintText;
   final ValueChanged<String>? onChanged;
 
   const SearchField({
     super.key,
+    this.controller,
     this.hintText = 'Rechercher...',
     this.onChanged,
   });
@@ -13,6 +15,7 @@ class SearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      controller: controller,
       onChanged: onChanged,
       decoration: InputDecoration(
         hintText: hintText,

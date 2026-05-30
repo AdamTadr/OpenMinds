@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:open_minds/data/api/config.dart';
-import 'package:open_minds/data/user.dart';
+import 'package:open_minds/data/models/user.dart';
 
 class PhotoGestion {
   static final ImagePicker _picker = ImagePicker();

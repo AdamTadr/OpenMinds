@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:open_minds/data/api/auth_service.dart';
 import 'package:open_minds/front/screens/main_navigation_shell.dart';
 import 'package:open_minds/front/screens/login_page.dart';
+import 'package:open_minds/front/screens/profile_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +33,7 @@ class MonApp extends StatelessWidget {
       ),
       // L'app démarre sur le shell si connecté
       home: isConnected ? const MainNavigationShell() : const LoginPage(),
+      //home : const LoginPage(),
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:open_minds/data/user.dart';
+import 'package:open_minds/data/models/user.dart';
 import 'config.dart';
 import '../models/group_data.dart';
 

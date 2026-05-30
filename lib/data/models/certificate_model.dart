@@ -24,32 +24,23 @@ class CertificateModel {
   String get subtitleLabel => '$validationDateLabel · Score $scoreLabel';
 
   factory CertificateModel.fromDatabaseJson(Map<String, dynamic> json) {
+    // Conversion sécurisée des nombres
     final grade = _toDouble(json['grade']) ?? 0;
     final outOf = _toDouble(json['outOf']) ?? 10;
     final scorePercentage = outOf == 0 ? 0 : ((grade / outOf) * 100).round();
 
+    // Récupération sécurisée de l'ID (parfois id, parfois courseId, parfois String)
+    final rawId = json['id'] ?? json['courseId'];
+    final parsedId = int.tryParse(rawId?.toString() ?? '');
+
     return CertificateModel(
-      courseId: json['id'] as int? ?? json['courseId'] as int?,
-      title: json['name'] as String? ?? json['title'] as String? ?? '',
-      validationDate: DateTime.tryParse(
-        json['evaluationDate'] as String? ?? '',
-      ) ??
-          DateTime.now(),
-      score: json['score'] as int? ?? scorePercentage,
+      courseId: parsedId,
+      title: json['name'] as String? ?? json['title'] as String? ?? 'Formation',
+      validationDate: DateTime.tryParse(json['evaluationDate'] as String? ?? '') ?? DateTime.now(),
+      score: int.tryParse(json['score']?.toString() ?? '') ?? scorePercentage,
       pdfPath: json['pdfPath'] as String? ?? '',
       fileType: json['fileType'] as String? ?? 'PDF',
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'courseId': courseId,
-      'title': title,
-      'validationDate': validationDate.toIso8601String(),
-      'score': score,
-      'pdfPath': pdfPath,
-      'fileType': fileType,
-    };
   }
 
   static double? _toDouble(dynamic value) {
@@ -59,22 +50,7 @@ class CertificateModel {
   }
 
   static String _monthLabel(int month) {
-    const months = [
-      '',
-      'janv.',
-      'févr.',
-      'mars',
-      'avr.',
-      'mai',
-      'juin',
-      'juil.',
-      'août',
-      'sept.',
-      'oct.',
-      'nov.',
-      'déc.',
-    ];
-
+    const months = ['', 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
     if (month < 1 || month > 12) return '';
     return months[month];
   }

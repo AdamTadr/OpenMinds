@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:open_minds/data/api/config.dart';
 import 'package:open_minds/data/models/formateur_data.dart';
-import 'package:open_minds/data/user.dart';
+import 'package:open_minds/data/models/user.dart';
 
 class FormateurService {
   /// Récupère les formateurs appartenant au même groupe que l'utilisateur connecté

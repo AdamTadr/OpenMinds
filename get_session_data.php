@@ -31,6 +31,7 @@ try {
             s.place,
             s.isOnline,
             s.maxPlaces,
+            s.id_Course,
             (
                 SELECT COUNT(*)
                 FROM SessionRegistrations sr2

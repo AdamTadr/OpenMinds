@@ -10,13 +10,24 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_svg: ^2.0.9
+
+  # Design & Icônes
   cupertino_icons: ^1.0.8
-  http: ^1.1.0
+  flutter_svg: ^2.0.9
+
+  # Réseau & Données
+  http: ^1.2.0
   shared_preferences: ^2.5.5
   xml: ^6.4.2
-  image_picker: ^1.0.7
   crypto: ^3.0.3
+
+  # Fonctionnalités de l'appareil
+  image_picker: ^1.0.7
+  url_launcher: ^6.2.5
+
+  # Impression & PDF
+  pdf: ^3.10.8
+  printing: ^5.13.1
 
 dev_dependencies:
   flutter_test:
@@ -25,7 +36,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-
   assets:
-    #- lib/picture/image/
     - lib/picture/vectorial/

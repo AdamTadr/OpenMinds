@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:open_minds/front/items/common/avatar.dart';
 
 class ParticipantHeaderCard extends StatelessWidget {
   final String initials;
   final String name;
   final String role;
   final String registrationDate;
+  final String? picturePath;
 
   const ParticipantHeaderCard({
     super.key,
@@ -12,6 +14,7 @@ class ParticipantHeaderCard extends StatelessWidget {
     required this.name,
     required this.role,
     required this.registrationDate,
+    this.picturePath,
   });
 
   @override
@@ -32,17 +35,11 @@ class ParticipantHeaderCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          CircleAvatar(
-            radius: 40,
-            backgroundColor: const Color(0xFF3B5BDB),
-            child: Text(
-              initials,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+          Avatar(
+            initiales: initials,
+            couleur: const Color(0xFF3B5BDB),
+            picturePath: picturePath,
+            size: 80,
           ),
           const SizedBox(height: 14),
           Text(

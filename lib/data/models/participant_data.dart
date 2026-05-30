@@ -4,10 +4,12 @@ class ParticipantData {
   final String name;
   final String role;
   final ParticipantStatus status;
+  final String? picturePath;
 
   const ParticipantData({
     required this.name,
     required this.role,
     required this.status,
+    this.picturePath,
   });
 }

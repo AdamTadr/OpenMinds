@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:open_minds/data/api/group_api.dart';
 import 'package:open_minds/data/models/group_data.dart';
-import 'package:open_minds/data/user.dart';
+import 'package:open_minds/data/models/user.dart';
 import 'package:open_minds/front/items/common/AppToast.dart';
 import '../../front/screens/etat_formations.dart';
-
 
 class JoinGroupController {
   // 1. Récupération des groupes via l'API
@@ -27,12 +26,12 @@ class JoinGroupController {
     bool success = await GroupApi.joinGroup(User.currentUser!.id, selectedGroup.id);
 
     if (success) {
-      // Mise à jour locale de l'utilisateur
-      User.currentUser!.idGroup = selectedGroup.id;
+      // Mise à jour locale de l'utilisateur via copyWith car les champs sont final
+      User.currentUser = User.currentUser!.copyWith(idGroup: selectedGroup.id);
       
       if (!context.mounted) return;
       
-      // Redirection vers TestWidget
+      // Redirection vers l'écran principal
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const EtatFormationsScreen()),
